@@ -2184,7 +2184,8 @@ msgstr ""
 msgid "All posts by %s"
 msgstr ""
 
-#: views/pages/single-post.html.twig:122
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:52
+#: views/pages/single-post.html.twig:126
 msgid "Read next"
 msgstr ""
 
@@ -2355,4 +2356,14 @@ msgstr ""
 
 #: views/components/trustfolio.html.twig:16
 msgid "Customer reviews on Trustfolio"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:29
+msgid "Post row"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:76
+msgid ""
+"Up to three, in one row on desktop. None chosen: the three latest posts, "
+"other than the current page."
 msgstr ""

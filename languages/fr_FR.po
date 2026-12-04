@@ -2289,7 +2289,8 @@ msgstr ""
 msgid "All posts by %s"
 msgstr "Tous les articles de %s"
 
-#: views/pages/single-post.html.twig:122
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:52
+#: views/pages/single-post.html.twig:126
 msgid "Read next"
 msgstr "À lire ensuite"
 
@@ -2477,3 +2478,15 @@ msgstr "Aucun article trouvé."
 #: views/components/trustfolio.html.twig:16
 msgid "Customer reviews on Trustfolio"
 msgstr "Avis clients sur Trustfolio"
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:29
+msgid "Post row"
+msgstr "Rangée d'articles"
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:76
+msgid ""
+"Up to three, in one row on desktop. None chosen: the three latest posts, "
+"other than the current page."
+msgstr ""
+"Trois au plus, sur une ligne sur ordinateur. Sans choix : les trois derniers "
+"articles, hors page en cours."
