@@ -80,6 +80,10 @@
 		"portrait_grid": {
 			"description": "The team: square black and white portraits with first names, over a scrolling CINQ band."
 		},
+		"post_row": {
+			"description": "Up to three blog post cards in one row: image, category, date and reading time, title and excerpt, taken from the posts themselves.",
+			"guidance": "Pick existing posts, or leave the selection empty for the three latest. Do not create posts from page copy."
+		},
 		"price_breakdown": {
 			"description": "The price of one offer: what it includes on the left, the price card on the right.",
 			"guidance": "One offer per block: on a page of several offers, such as the pricing page, one block each."
