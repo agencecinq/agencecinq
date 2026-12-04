@@ -29,23 +29,21 @@
 				)
 			-}}
 		</a>
-		<cinq-drawer-button class="block">
-			{{-
-				include(
-					'components/icon-button.html.twig',
-					{
-						label: __( 'Close', 'agencecinq' ),
-						icon: 'close',
-						attributes: {
-							'aria-controls': 'menu-drawer',
-							'aria-expanded': 'false',
-							autofocus: true,
-						},
+		{{-
+			include(
+				'components/icon-button.html.twig',
+				{
+					label: __( 'Close', 'agencecinq' ),
+					icon: 'close',
+					attributes: {
+						commandfor: 'menu-drawer',
+						command: 'request-close',
+						autofocus: true,
 					},
-					with_context: false
-				)
-			-}}
-		</cinq-drawer-button>
+				},
+				with_context: false
+			)
+		-}}
 	</div>
 
 	{%- if items | length -%}

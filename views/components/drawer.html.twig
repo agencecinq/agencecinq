@@ -5,7 +5,7 @@
  # and the focus goes back to its button. The [autofocus] element takes the focus on open. It fades
  # from CSS, without animation for reduced motion.
  #
- # @param string id Id that the drawer buttons control.
+ # @param string id Id of the dialog, that the buttons target with commandfor.
  # @param string aria_label Name of the dialog.
  # @param array classes Optional extra classes on the dialog.
  #
@@ -15,8 +15,9 @@
  # {% endembed %}
  #}
 
-<cinq-drawer id="{{ id }}">
+<cinq-drawer>
 	<dialog
+		id="{{ id }}"
 		class="{{
 			html_classes(
 				'bg-default text-primary m-0 size-full max-h-none max-w-none overflow-y-auto overscroll-contain border-0 pb-6',
