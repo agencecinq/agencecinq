@@ -1,13 +1,18 @@
 import { load } from "piecesjs";
 
-import "@agencecinq/drawer";
-
-load("cinq-modal", async () => {
-	// Invoker commands open and close the modal: Safari 26.2, Chrome 139 for request-close.
+// Invoker commands open and close the drawer and the modal: Safari 26.2, Firefox 144, Chrome 139 for request-close.
+async function loadInvokers() {
 	if (!("command" in HTMLButtonElement.prototype)) {
 		await import("invokers-polyfill");
 	}
+}
 
+load("cinq-drawer", async () => {
+	await loadInvokers();
+	await import("@agencecinq/drawer");
+});
+load("cinq-modal", async () => {
+	await loadInvokers();
 	await import("@agencecinq/modal");
 });
 load("cinq-accordion", () => import("@agencecinq/accordion"));
