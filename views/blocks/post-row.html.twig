@@ -1,0 +1,59 @@
+{#
+ # Blocks: Post row
+ #
+ # Figma Section/Post row, under a rule: the Post row of the chosen posts, in their order. Without a choice,
+ # the three latest posts other than the current page. The section goes away without posts.
+ #}
+
+{%- set chosen = block.posts | default( [] ) -%}
+{%- set posts =
+	get_posts(
+		chosen | length
+			? {
+				post__in: chosen,
+				orderby: 'post__in',
+				posts_per_page: -1,
+				ignore_sticky_posts: true,
+			}
+			: {
+				posts_per_page: 3,
+				post__not_in: [ post.id | default( 0 ) ],
+				ignore_sticky_posts: true,
+			}
+	)
+-%}
+{%- set title_id = block.id ~ '-title' -%}
+
+{%- if posts | length -%}
+	{{-
+		include(
+			'blocks/_layout.html.twig',
+			{
+				paddings: block.layout.paddings,
+				id: block.id,
+			}
+		)
+	-}}
+
+	<section
+		id="{{ block.id }}"
+		data-scheme="{{ block.layout.color_scheme | default( '' ) }}"
+		class="border-default border-t"
+		{{ html_attr( block.content.title ? { 'aria-labelledby': title_id } ) }}
+	>
+		<div class="container">
+			{{-
+				include(
+					'components/post-row.html.twig',
+					{
+						posts: posts,
+						title: block.content.title,
+						heading: block.content.heading,
+						id: title_id,
+					},
+					with_context: false
+				)
+			-}}
+		</div>
+	</section>
+{%- endif -%}

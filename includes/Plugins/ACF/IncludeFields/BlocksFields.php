@@ -29,6 +29,7 @@ use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\LogoWall;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\NumberedList;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\PageHeader;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\PortraitGrid;
+use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\PostRow;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\PriceBreakdown;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\PricingTable;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\Quote;
@@ -70,6 +71,7 @@ class BlocksFields implements Service {
 		NumberedList::class,
 		PageHeader::class,
 		PortraitGrid::class,
+		PostRow::class,
 		PriceBreakdown::class,
 		PricingTable::class,
 		Quote::class,
