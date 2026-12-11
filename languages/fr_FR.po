@@ -2492,6 +2492,23 @@ msgstr ""
 "Trois au plus, sur une ligne sur ordinateur. Sans choix : les trois derniers "
 "articles, hors page en cours."
 
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:102
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:104
+msgid "Anchor"
+msgstr "Ancre"
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:106
+msgid ""
+"Optional. Id of the section, to link to it from a button or a menu: « criteria "
+"» is reached with #criteria. Written in lowercase, without accents or spaces."
+msgstr ""
+"Facultatif. Id de la section, pour y renvoyer depuis un bouton ou un menu : "
+"« criteres » s’atteint avec #criteres. En minuscules, sans accents ni espaces."
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:108
+msgid "e.g. criteria"
+msgstr "ex. criteres"
+
 #: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:29
 msgid "Gallery"
 msgstr "Galerie"

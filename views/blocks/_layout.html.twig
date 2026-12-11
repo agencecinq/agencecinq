@@ -1,7 +1,7 @@
 {# prettier-ignore-start #}
 {%- if paddings.top != 0 or paddings.bottom != 0 and id -%}
 	<style>
-		#{{ id }} {
+		[id="{{ id }}"] {
 			{%- if paddings.top != 0 -%}
 				padding-top: {{ paddings.top / 16 * 0.75 }}rem;
 			{%- endif -%}
