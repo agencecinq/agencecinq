@@ -12,6 +12,7 @@
  # @param string heading Optional. Tag of the title, 'h2' by default.
  # @param bool focus_title Optional. Focus the title on open rather than the Close button, for a dialog that
  # only informs.
+ # @param string describedby Optional. Id of the element of the content that describes the dialog.
  #}
 
 {%- set heading = heading | default( 'h2' ) -%}
@@ -21,6 +22,7 @@
 		id="{{ id }}"
 		closedby="any"
 		aria-labelledby="{{ id }}-title"
+		{{ html_attr( describedby | default( false ) ? { 'aria-describedby': describedby } ) }}
 		class="bg-elevated border-default shadow-overlay text-primary backdrop:bg-overlay-scrim mx-0 mt-auto mb-0 max-h-[calc(100dvh-(--spacing(10)))] w-full max-w-none overflow-y-auto rounded-t-lg border px-5 pt-6 pb-8 sm:m-auto sm:w-140 sm:rounded-lg sm:px-8"
 	>
 		<div class="flex flex-col gap-5">

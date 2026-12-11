@@ -172,12 +172,15 @@ class Configurator extends Piece {
 			}
 		}
 
-		if (this.#total) {
-			this.#total.textContent = {
-				ferme: this.#format.format(amount),
-				a_partir_de: (this.dataset.from ?? "%s").replace("%s", this.#format.format(amount)),
-				sur_devis: this.dataset.quote ?? "",
-			}[mode];
+		const total = {
+			ferme: this.#format.format(amount),
+			a_partir_de: (this.dataset.from ?? "%s").replace("%s", this.#format.format(amount)),
+			sur_devis: this.dataset.quote ?? "",
+		}[mode];
+
+		// The total is a live region: rewriting the same text would announce it again.
+		if (this.#total && this.#total.textContent !== total) {
+			this.#total.textContent = total;
 		}
 
 		this.#firm?.toggleAttribute("hidden", mode !== "ferme");
@@ -221,7 +224,7 @@ class Configurator extends Piece {
 		}
 	}
 
-	/** The message is written once the dialog is open, so that its status region announces it. */
+	/** The message describes the dialog: it is written before the dialog opens, so that it is read on open. */
 	async #confirm(answer: Answer): Promise<void> {
 		if (!this.#dialog) {
 			return;
@@ -229,13 +232,13 @@ class Configurator extends Piece {
 
 		const message = this.#dialog.querySelector<HTMLElement>("[data-template]");
 
-		await this.#dialog.show();
-
 		if (message) {
 			message.textContent = (message.dataset.template ?? "")
 				.replace("{total}", answer.total ?? "")
 				.replace("{email}", answer.email ?? "");
 		}
+
+		await this.#dialog.show();
 	}
 
 	#toast(message?: string): void {
