@@ -9,7 +9,7 @@
  # @param string badge Optional.
  # @param string title
  # @param string text
- # @param object link Optional. { title, url } of the button.
+ # @param object link Optional. { title, url, target } of the button.
  # @param string heading Optional. Tag of the title, 'h3' by default.
  # @param string sizes Optional. Sizes attribute of the image.
  # @param array classes Optional extra classes.
@@ -48,6 +48,7 @@
 				{
 					title: link.title,
 					url: link.url,
+					target: link.target,
 					variant: 'text',
 				},
 				with_context: false
