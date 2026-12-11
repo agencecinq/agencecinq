@@ -1472,10 +1472,10 @@ msgstr "Accompagnement"
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php:157
 msgid ""
 "Optional. The monthly follow-up after the package: its price, then the price "
-"per month."
+"per month. Without a package, the card shows the price per month alone."
 msgstr ""
-"Facultatif. L’accompagnement mensuel après le forfait : son prix, puis le "
-"prix par mois."
+"Facultatif. L’accompagnement mensuel après le socle : son prix, puis le prix "
+"par mois. Sans socle, la carte affiche le prix par mois seul."
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php:171
 msgid "See this situation"
@@ -1838,13 +1838,13 @@ msgstr "Ligne sous les cartes."
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:121
 msgid ""
-"The cards, their price, lead time or response time and three included lines "
-"come from Central, which is authoritative: check it before publishing. Three "
-"per row on desktop."
+"The cards, their price, their lead time, response time or « Module », and "
+"three included lines come from Central, which is authoritative: check it "
+"before publishing. Three per row on desktop."
 msgstr ""
-"Les cartes, leur prix, leur délai ou leur temps de réponse et trois lignes "
-"incluses viennent de Central, qui fait foi : le relire avant de publier. "
-"Trois par ligne sur ordinateur."
+"Les cartes, leur prix, leur délai, leur temps de réponse ou « Module », et "
+"trois lignes incluses viennent de Central, qui fait foi : vérifiez-le avant "
+"de publier. Trois par ligne sur ordinateur."
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:125
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:127
@@ -2548,3 +2548,38 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:119
 msgid "Caption"
 msgstr "Légende"
+
+#: includes/Catalogue/Catalogue.php includes/Plugins/ACF/IncludeFields/CatalogueChoices.php
+msgid "Module"
+msgstr "Module"
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php
+msgid "Modules"
+msgstr "Modules"
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php
+msgid ""
+"Optional. Modules added to the package: their price adds up to its own. A "
+"module the package does not accept in Central is left out."
+msgstr ""
+"Facultatif. Les modules ajoutés au socle : leur prix s’ajoute au sien. Un "
+"module que le socle n’accepte pas dans Central est ignoré."
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php
+msgid "Selection"
+msgstr "Sélection"
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php
+msgid ""
+"Packages, modules and retainers of any platform, one card each, in the order "
+"of the field."
+msgstr ""
+"Socles, modules et accompagnements de toutes les plateformes, une carte "
+"chacun, dans l’ordre du champ."
+
+#. translators: %s: monthly amount, e.g. « €190 ».
+#: includes/Catalogue/Catalogue.php
+#, php-format
+msgctxt "offer price"
+msgid "From %s excl. VAT per month"
+msgstr "À partir de %s HT par mois"

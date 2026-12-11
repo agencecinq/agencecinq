@@ -102,13 +102,23 @@ class Catalogue {
 	}
 
 	/**
-	 * A package or a retainer by id.
+	 * Modules, in the order of the API.
+	 *
+	 * @param string|null $platform Platform id, null for all.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function modules( ?string $platform = null ): array {
+		return $this->on_platform( $this->list( 'modules' ), $platform );
+	}
+
+	/**
+	 * A package, a module or a retainer by id.
 	 *
 	 * @param string $id Line id.
 	 * @return array<string, mixed>|null
 	 */
 	public function line( string $id ): ?array {
-		foreach ( array( ...$this->packages(), ...$this->retainers() ) as $line ) {
+		foreach ( array( ...$this->packages(), ...$this->modules(), ...$this->retainers() ) as $line ) {
 			if ( ( $line['id'] ?? '' ) === $id ) {
 				return $line;
 			}
@@ -128,11 +138,11 @@ class Catalogue {
 	}
 
 	/**
-	 * Lines a pricing table shows, as the catalogue holds them: the packages ticked on a platform, or its
-	 * retainers.
+	 * Lines a pricing table shows, as the catalogue holds them: the packages ticked on a platform, its
+	 * retainers, or a selection of packages, modules and retainers of any platform, in the order chosen.
 	 *
-	 * @param string               $source   'catalogue' (packages) or 'retainers'.
-	 * @param array<string, mixed> $settings Platform and packages of the block.
+	 * @param string               $source   'catalogue' (packages), 'retainers' or 'selection'.
+	 * @param array<string, mixed> $settings Platform, packages and lines of the block.
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function lines( string $source, array $settings ): array {
@@ -140,46 +150,108 @@ class Catalogue {
 
 		return match ( $source ) {
 			'retainers' => $this->retainers( $platform ),
+			'selection' => $this->selection( (array) ( $settings['lines'] ?? array() ) ),
 			default     => self::pick( $this->packages( $platform ), 'code', (array) ( $settings['packages'] ?? array() ) ),
 		};
 	}
 
 	/**
-	 * Pricing cards of a platform: its packages or its retainers.
-	 * Name, price, badge and the first four included lines come from the catalogue.
-	 * The featured card shows the badge of the block instead of its own, when there is one.
+	 * Pricing cards: name, price, badge and the first four included lines, from the catalogue.
+	 * The badge is the lead time of a package, the response time of a retainer, « Module » for a module.
+	 * A module without included lines shows its benefit instead. The featured card shows the badge of the
+	 * block instead of its own, when there is one.
 	 *
-	 * @param string               $source   'catalogue' (packages) or 'retainers'.
-	 * @param array<string, mixed> $settings Platform, packages, featured and badge of the block.
+	 * @param string               $source   'catalogue' (packages), 'retainers' or 'selection'.
+	 * @param array<string, mixed> $settings Platform, packages, lines, featured and badge of the block.
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function tiers( string $source, array $settings ): array {
-		$lines = $this->lines( $source, $settings );
-
 		return array_map(
-			static function ( array $line ) use ( $source, $settings ): array {
-				$included = (array) ( $line['included'] ?? array() );
+			static function ( array $line ) use ( $settings ): array {
+				$kind     = self::kind( $line );
+				$included = array_values( array_filter( (array) ( $line['included'] ?? array() ) ) );
 				$featured = ( $line['code'] ?? $line['id'] ?? '' ) === ( $settings['featured'] ?? '' );
 				$badge    = $featured ? (string) ( $settings['badge'] ?? '' ) : '';
 
-				if ( 'retainers' === $source ) {
-					$line['name'] = self::retainer_tier( $line );
-					$badge        = $badge ? $badge : self::response_time( $line );
-				} else {
-					$badge = $badge ? $badge : self::lead_time( $line );
+				if ( 'module' === $kind && ! $included ) {
+					$included = array_values( array_filter( array( (string) ( $line['benefit'] ?? '' ) ) ) );
 				}
 
 				return array_merge(
 					$line,
 					array(
-						'included' => array_slice( array_values( array_filter( $included ) ), 0, 4 ),
+						'name'     => 'retainer' === $kind ? self::retainer_tier( $line ) : (string) ( $line['name'] ?? '' ),
+						'price'    => 'retainer' === $kind ? self::retainer_price( $line ) : self::price( $line ),
+						'included' => array_slice( $included, 0, 4 ),
 						'featured' => $featured,
-						'badge'    => $badge,
+						'badge'    => $badge ? $badge : match ( $kind ) {
+							'retainer' => self::response_time( $line ),
+							'module'   => __( 'Module', 'agencecinq' ),
+							default    => self::lead_time( $line ),
+						},
 					)
 				);
 			},
-			$lines
+			$this->lines( $source, $settings )
 		);
+	}
+
+	/**
+	 * Price of an offer: a package and the modules it accepts, « From €9,900 excl. VAT », with the retainer that
+	 * follows it « €4,900 excl. VAT, then €1,200 excl. VAT per month », or a retainer alone « From €190 excl. VAT
+	 * per month ». A module the package does not accept in the catalogue is left out. Empty without a package
+	 * nor a retainer.
+	 *
+	 * @param string|null $package_id  Package the offer starts at.
+	 * @param mixed       $module_ids  Modules added to the package.
+	 * @param string|null $retainer_id Retainer after the package, or alone.
+	 * @return string
+	 */
+	public function offer( ?string $package_id, mixed $module_ids = array(), ?string $retainer_id = null ): string {
+		$package  = $package_id ? $this->line( $package_id ) : null;
+		$retainer = $retainer_id ? $this->line( $retainer_id ) : null;
+
+		if ( ! $package ) {
+			return $retainer ? self::retainer_from( $retainer ) : '';
+		}
+
+		$accepted = array_map( 'strval', (array) ( $package['moduleIds'] ?? array() ) );
+		$lines    = array( $package );
+
+		foreach ( (array) $module_ids as $module_id ) {
+			$module = in_array( (string) $module_id, $accepted, true ) ? $this->line( (string) $module_id ) : null;
+
+			if ( $module ) {
+				$lines[] = $module;
+			}
+		}
+
+		list( $amount, $mode ) = self::total( $lines );
+
+		if ( $retainer ) {
+			return sprintf(
+				/* translators: 1: price of the package and its modules, 2: monthly price of the retainer. */
+				_x( '%1$s, then %2$s', 'offer price', 'agencecinq' ),
+				self::label( $amount, $mode, false ),
+				self::retainer_price( $retainer )
+			);
+		}
+
+		return self::label( $amount, self::QUOTE === $mode ? self::QUOTE : self::FROM, false );
+	}
+
+	/**
+	 * Kind of a line: 'package', 'module' or 'retainer'.
+	 *
+	 * @param array<string, mixed> $line Package, module or retainer.
+	 * @return string
+	 */
+	public static function kind( array $line ): string {
+		if ( array_key_exists( 'monthlyPriceExclVat', $line ) ) {
+			return 'retainer';
+		}
+
+		return isset( $line['code'] ) ? 'package' : 'module';
 	}
 
 	/**
@@ -235,30 +307,6 @@ class Catalogue {
 		$price = $line['priceExclVat'] ?? null;
 
 		return self::label( is_numeric( $price ) ? (float) $price : null, self::mode( $line ), $short );
-	}
-
-	/**
-	 * Price of an offer that starts at a package: « From €14,900 excl. VAT », or with the retainer that follows
-	 * it « €4,900 excl. VAT, then €1,200 excl. VAT per month ».
-	 *
-	 * @param array<string, mixed>      $package  Package the offer starts at.
-	 * @param array<string, mixed>|null $retainer Optional. Retainer after the package.
-	 * @return string
-	 */
-	public static function offer_price( array $package, ?array $retainer = null ): string {
-		if ( $retainer ) {
-			return sprintf(
-				/* translators: 1: price of the package, 2: monthly price of the retainer. */
-				_x( '%1$s, then %2$s', 'offer price', 'agencecinq' ),
-				self::price( $package ),
-				self::retainer_price( $retainer )
-			);
-		}
-
-		$price = $package['priceExclVat'] ?? null;
-		$mode  = self::QUOTE === self::mode( $package ) ? self::QUOTE : self::FROM;
-
-		return self::label( is_numeric( $price ) ? (float) $price : null, $mode, false );
 	}
 
 	/**
@@ -334,6 +382,58 @@ class Catalogue {
 
 		/* translators: %s: response time, e.g. « 3 working days ». */
 		return sprintf( _x( 'Response: %s', 'retainer badge', 'agencecinq' ), mb_strtolower( mb_substr( $time, 0, 1 ) ) . mb_substr( $time, 1 ) );
+	}
+
+	/**
+	 * Starting price of a retainer, for an offer that is the retainer alone: « From €190 excl. VAT per month ».
+	 *
+	 * @param array<string, mixed> $retainer Retainer.
+	 * @return string
+	 */
+	private static function retainer_from( array $retainer ): string {
+		$price = $retainer['monthlyPriceExclVat'] ?? null;
+
+		if ( ! is_numeric( $price ) || self::QUOTE === self::mode( $retainer ) ) {
+			return __( 'On quote', 'agencecinq' );
+		}
+
+		/* translators: %s: monthly amount, e.g. « €190 ». */
+		return sprintf( _x( 'From %s excl. VAT per month', 'offer price', 'agencecinq' ), self::amount( (float) $price ) );
+	}
+
+	/**
+	 * Total of packages and modules, and its price mode: on quote as soon as one line is, a starting price as
+	 * soon as one line is, a fixed price otherwise.
+	 *
+	 * @param array<int, array<string, mixed>> $lines Packages and modules.
+	 * @return array{0: float|null, 1: string}
+	 */
+	private static function total( array $lines ): array {
+		$amount = 0.0;
+		$mode   = self::FIRM;
+
+		foreach ( $lines as $line ) {
+			$price = $line['priceExclVat'] ?? null;
+
+			if ( ! is_numeric( $price ) || self::QUOTE === self::mode( $line ) ) {
+				return array( null, self::QUOTE );
+			}
+
+			$amount += (float) $price;
+			$mode    = self::FROM === self::mode( $line ) ? self::FROM : $mode;
+		}
+
+		return array( $amount, $mode );
+	}
+
+	/**
+	 * Lines by id, in the order given. An id the catalogue no longer holds is left out.
+	 *
+	 * @param array<int, mixed> $ids Line ids.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function selection( array $ids ): array {
+		return array_values( array_filter( array_map( fn( $id ) => $this->line( (string) $id ), $ids ) ) );
 	}
 
 	/**

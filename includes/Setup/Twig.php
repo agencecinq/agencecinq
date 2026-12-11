@@ -123,11 +123,6 @@ class Twig implements Service {
 		// Repositories of the organization, last pushed first, and the weeks of commits of their default branch.
 		$twig->addFunction( new TwigFunction( 'github_activity', array( Activity::class, 'get' ) ) );
 
-		// Prices of a catalogue line, or of a manual item with the same fields, even when Central is unavailable.
-		$twig->addFilter( new TwigFilter( 'price', array( Catalogue::class, 'price' ) ) );
-		$twig->addFilter( new TwigFilter( 'retainer_price', array( Catalogue::class, 'retainer_price' ) ) );
-		$twig->addFilter( new TwigFilter( 'offer_price', array( Catalogue::class, 'offer_price' ) ) );
-
 		// Breadcrumb levels ({ url, text }) of the current page, from Yoast SEO.
 		$twig->addFunction(
 			new TwigFunction(

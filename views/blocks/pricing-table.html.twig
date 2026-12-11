@@ -1,16 +1,15 @@
 {#
  # Blocks: Pricing table
  #
- # Figma Section/Pricing table: the Section heading, then one Pricing card per package or retainer of a
- # platform, from Central, three per row from lg on four columns each: its name, its price, its lead time or
- # response time and three included lines. Below, the note and the primary button. Without Central, the
- # section is not shown.
+ # Figma Section/Pricing table: the Section heading, then one Pricing card per line from Central, three per
+ # row from lg on four columns each: the packages or the retainers of a platform, or a selection of packages,
+ # modules and retainers. Each card shows its name, its price, its lead time, response time or « Module », and
+ # three included lines. Below, the note and the primary button. Without Central, the section is not shown.
  #}
 
 {%- set catalogue = catalogue() -%}
 {%- set settings = block.catalogue | default( {} ) -%}
-{%- set source = settings.source -%}
-{%- set lines = catalogue ? catalogue.tiers( source, settings ) : [] -%}
+{%- set lines = catalogue ? catalogue.tiers( settings.source, settings ) : [] -%}
 {%- set heading = block.content.heading -%}
 {%- set title_id = block.id ~ '-title' -%}
 
@@ -53,7 +52,7 @@
 								'components/pricing-card.html.twig',
 								{
 									name: line.name,
-									price: 'retainers' == source ? line | retainer_price : line | price,
+									price: line.price,
 									duration: line.badge,
 									items: line.included | slice( 0, 3 ),
 									heading: {
