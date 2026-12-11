@@ -114,8 +114,9 @@ class Service extends Abstract_Schema_Piece {
 			$source   = (string) ( $settings['source'] ?? 'catalogue' );
 
 			foreach ( $catalogue->lines( $source, $settings ) as $line ) {
-				$id    = (string) ( $line['id'] ?? '' );
-				$offer = $this->offer( $line, 'retainers' === $source, $url );
+				$id       = (string) ( $line['id'] ?? '' );
+				$retainer = 'retainer' === Catalogue::kind( $line );
+				$offer    = $this->offer( $line, $retainer, $url );
 
 				if ( $offer && ! isset( $offers[ $id ] ) ) {
 					$offers[ $id ] = $offer;
@@ -130,7 +131,7 @@ class Service extends Abstract_Schema_Piece {
 	 * Offer of a catalogue line, excluding VAT: a fixed price, a starting price, or a price per month for a
 	 * retainer. Null on quote.
 	 *
-	 * @param array<string, mixed> $line     Package or retainer.
+	 * @param array<string, mixed> $line     Package, module or retainer.
 	 * @param bool                 $retainer Whether the line is a retainer, priced per month.
 	 * @param string               $url      URL of the page.
 	 * @return array<string, mixed>|null
