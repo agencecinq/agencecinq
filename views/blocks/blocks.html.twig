@@ -17,14 +17,12 @@
  # @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  #}
 
-{%- set editor = cinq_wp_editor | default( false ) -%}
-
-{%- if blocks or editor -%}
-	<div class="{{ html_classes( classes | default( [] ) | join( ' ' ) ) | trim }}" data-field="blocks">
+{%- if blocks or cinq_wp_editor -%}
+	<div class="{{ html_classes( classes | join( ' ' ) ) | trim }}" data-field="blocks">
 		{%- block prepend -%}{%- endblock -%}
 
 		{%- block body -%}
-			{%- for block in blocks | default( [] ) -%}
+			{%- for block in blocks -%}
 				{{-
 					include(
 						'blocks/block.html.twig',

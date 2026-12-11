@@ -30,8 +30,10 @@
 	-}}
 {%- endset -%}
 
-{%- if cinq_wp_editor | default( false ) -%}
-	<div data-cinq-block="{{ loop }}" style="display: contents">{{- html -}}</div>
+{%- if cinq_wp_editor -%}
+	<div data-cinq-block="{{ loop }}" style="display: contents">
+		{{- html -}}
+	</div>
 {%- else -%}
 	{{- html -}}
 {%- endif -%}
