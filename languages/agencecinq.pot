@@ -249,6 +249,8 @@ msgstr ""
 msgid "Enter the lead of the case study"
 msgstr ""
 
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:103
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:105
 msgid "Image"
 msgstr ""
 
@@ -1725,8 +1727,9 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/PageHeader.php:137
 msgid ""
 "Optional reduced before and after, on the right: the site before, in greys, "
-"above the site after, same framing. Each alternative, in the media library, "
-"describes its page."
+"above the site after, same framing. With one image only, before or after, it "
+"shows alone in 4:3. Each alternative, in the media library, describes its "
+"page."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/LinkGrid.php:29
@@ -2362,4 +2365,42 @@ msgstr ""
 msgid ""
 "Up to three, in one row on desktop. None chosen: the three latest posts, "
 "other than the current page."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:29
+msgid "Gallery"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:52
+msgid "The theme stays in charge"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:60
+msgid "Optional: without a title, the images follow the previous block."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:61
+msgid "3 ways to show the same duration."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:87
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:88
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:93
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:95
+msgid "Images"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:98
+msgid "Add Image"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:99
+msgid ""
+"Three per row on desktop, in 16:10. Each alternative, in the media library, "
+"describes its image; the caption says what it shows."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:117
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:119
+msgid "Caption"
 msgstr ""
