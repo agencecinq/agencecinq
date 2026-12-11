@@ -1,0 +1,52 @@
+{#
+ # Components: Post row
+ #
+ # Figma Section/Post row, inside the section of its parent: the title, then one Article card per post, three
+ # per row from lg on four columns each. The cards take the heading level below the title. Its parent shows it
+ # only with posts, since it opens a section around it.
+ #
+ # @param iterable posts Timber posts.
+ # @param string title Optional.
+ # @param string heading Optional. Tag of the title, 'h2' by default.
+ # @param string id Optional. Id of the title, for the aria-labelledby of its section.
+ # @param array classes Optional extra classes.
+ #}
+
+{%- set heading = heading | default( 'h2' ) -%}
+
+<div
+	class="{{
+		html_classes( 'flex flex-col gap-6 lg:gap-10', classes | default( [] ) | join( ' ' ) )
+	}}"
+>
+	{%- if title -%}
+		<{{ heading }}
+			{{ html_attr( { id: id | default( null ) } ) }}
+			class="text-title-xl text-primary"
+		>
+			{{- title -}}
+		</{{ heading }}>
+	{%- endif -%}
+
+	<ul class="layout-grid gap-y-8">
+		{%- for item in posts -%}
+			<li class="col-span-full lg:col-span-4">
+				{{-
+					include(
+						'components/article-card.html.twig',
+						{
+							post: item,
+							heading: {
+								h1: 'h2',
+								h2: 'h3',
+								h3: 'h4',
+							}[ heading ],
+							sizes: '(min-width: 90rem) 24.8rem, (min-width: 64rem) calc((100vw - 15.5rem) / 3), calc(100vw - 2.5rem)',
+						},
+						with_context: false
+					)
+				-}}
+			</li>
+		{%- endfor -%}
+	</ul>
+</div>

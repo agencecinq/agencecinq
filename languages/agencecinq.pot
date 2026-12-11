@@ -2184,7 +2184,8 @@ msgstr ""
 msgid "All posts by %s"
 msgstr ""
 
-#: views/pages/single-post.html.twig:122
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:52
+#: views/pages/single-post.html.twig:126
 msgid "Read next"
 msgstr ""
 
@@ -2324,4 +2325,45 @@ msgstr ""
 #: views/pages/single-post.html.twig:46
 #, php-format
 msgid "Updated on %s"
+msgstr ""
+
+#: includes/Plugins/ACF/Init.php:83
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:53
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:87
+msgid "Posts archive"
+msgstr ""
+
+#: includes/Plugins/ACF/Init.php:84
+msgid "Archive"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:67
+msgid "Under the title of the blog, and of the categories without a description. An author has their biography instead."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:75
+msgid "After the posts of the blog, of its categories and of its authors. The Signup form also closes every post."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:61
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:63
+msgid "Description"
+msgstr ""
+
+#: views/pages/archive-page.html.twig:108
+msgid "No posts found."
+msgstr ""
+
+#: views/components/trustfolio.html.twig:16
+msgid "Customer reviews on Trustfolio"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:29
+msgid "Post row"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:76
+msgid ""
+"Up to three, in one row on desktop. None chosen: the three latest posts, "
+"other than the current page."
 msgstr ""

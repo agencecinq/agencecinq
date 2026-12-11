@@ -115,22 +115,21 @@
 			{%- endif -%}
 
 			{%- if navigation -%}
-				<cinq-drawer-button class="block xl:hidden">
-					{{-
-						include(
-							'components/icon-button.html.twig',
-							{
-								label: __( 'Open the menu', 'agencecinq' ),
-								icon: 'menu',
-								attributes: {
-									'aria-controls': 'menu-drawer',
-									'aria-expanded': 'false',
-								},
+				{{-
+					include(
+						'components/icon-button.html.twig',
+						{
+							label: __( 'Open the menu', 'agencecinq' ),
+							icon: 'menu',
+							attributes: {
+								commandfor: 'menu-drawer',
+								command: 'show-modal',
 							},
-							with_context: false
-						)
-					-}}
-				</cinq-drawer-button>
+							classes: [ 'xl:hidden' ],
+						},
+						with_context: false
+					)
+				-}}
 			{%- endif -%}
 		</div>
 	</div>

@@ -2,7 +2,8 @@
  # Front page
  #
  # Figma Section/Hero, Visual=Diff: the text and its two buttons on eight columns, the paragraph on seven,
- # the diff of a site on the last four.
+ # the diff of a site on the last four. The Trustfolio badge closes the text, as high in the page as the
+ # proof can stand next to the calls to action.
  #
  # @package AgenceCinq
  #}
@@ -20,7 +21,7 @@
 	{%- set added = diff.added | default( [] ) | map( line => line.text ) | filter( text => text ) -%}
 
 	<main id="content" role="main">
-		<section class="pt-20 pb-14 lg:pt-34 lg:pb-26" aria-labelledby="hero-home-title">
+		<section class="pt-20 pb-14 lg:pt-34 lg:pb-26" aria-labelledby="hero-home-title" data-field="hero">
 			<div class="layout-grid container items-start gap-y-10">
 				<div class="col-span-full grid grid-cols-subgrid gap-y-6 lg:col-span-8 lg:gap-y-8">
 					{%- if content.eyebrow -%}
@@ -51,6 +52,17 @@
 							{%- endfor -%}
 						</div>
 					{%- endif -%}
+
+					{{-
+						include(
+							'components/trustfolio.html.twig',
+							{
+								id: '4M7TXdFxRbe',
+								classes: [ 'col-span-full -ml-3' ],
+							},
+							with_context: false
+						)
+					-}}
 				</div>
 
 				{%- if ( removed | length ) or ( added | length ) -%}
