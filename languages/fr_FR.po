@@ -1236,11 +1236,12 @@ msgstr "Ajouter un projet"
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:87
 msgid ""
 "Name a private repository only with the written consent of its client. "
-"Without a name, a private repository shows as « Private client », a public "
-"one under its GitHub name."
+"Without a name, a private repository is left out of the latest "
+"contributions, a public one shows under its GitHub name."
 msgstr ""
 "Ne nommer un dépôt privé qu’avec l’accord écrit de son client. Sans nom, un "
-"dépôt privé s’affiche « Client privé », un dépôt public sous son nom GitHub."
+"dépôt privé n’apparaît pas parmi les dernières contributions, un dépôt "
+"public s’affiche sous son nom GitHub."
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:91
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:93
@@ -1255,31 +1256,27 @@ msgstr "ex. milia-matcha"
 msgid "e.g. Milia Matcha"
 msgstr "ex. Milia Matcha"
 
-#: views/blocks/activity-log.html.twig:18
+#: views/blocks/activity-log.html.twig:23
 msgid "WordPress plugin updated"
 msgstr "Extension WordPress mise à jour"
 
-#: views/blocks/activity-log.html.twig:19
+#: views/blocks/activity-log.html.twig:24
 msgid "WordPress theme updated"
 msgstr "Thème WordPress mis à jour"
 
-#: views/blocks/activity-log.html.twig:20
+#: views/blocks/activity-log.html.twig:25
 msgid "Shopify theme updated"
 msgstr "Thème Shopify mis à jour"
 
-#: views/blocks/activity-log.html.twig:60
-msgid "Private client"
-msgstr "Client privé"
-
-#: views/blocks/activity-log.html.twig:63
+#: views/blocks/activity-log.html.twig:77
 msgid "Code updated"
 msgstr "Code mis à jour"
 
-#: views/blocks/activity-log.html.twig:64
+#: views/blocks/activity-log.html.twig:78
 msgid "Open source code updated"
 msgstr "Code ouvert mis à jour"
 
-#: views/blocks/activity-log.html.twig:87
+#: views/blocks/activity-log.html.twig:101
 msgid "Releases, last 6 months"
 msgstr "Mises en ligne, 6 derniers mois"
 

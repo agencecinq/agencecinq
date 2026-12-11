@@ -86,7 +86,7 @@ class ActivityLog {
 					'type'         => 'repeater',
 					'layout'       => 'table',
 					'button_label' => __( 'Add Project', 'agencecinq' ),
-					'instructions' => __( 'Name a private repository only with the written consent of its client. Without a name, a private repository shows as « Private client », a public one under its GitHub name.', 'agencecinq' ),
+					'instructions' => __( 'Name a private repository only with the written consent of its client. Without a name, a private repository is left out of the latest contributions, a public one shows under its GitHub name.', 'agencecinq' ),
 					'sub_fields'   => array(
 						array(
 							'key'             => 'field_' . $key . '_activity_log_projects_repository',
