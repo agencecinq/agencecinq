@@ -2380,6 +2380,7 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/ClonesFields.php:108
 msgid "e.g. criteria"
+msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:29
 msgid "Gallery"
