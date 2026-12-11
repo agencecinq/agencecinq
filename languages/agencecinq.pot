@@ -1445,7 +1445,7 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php:157
 msgid ""
 "Optional. The monthly follow-up after the package: its price, then the price "
-"per month."
+"per month. Without a package, the card shows the price per month alone."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php:171
@@ -1773,9 +1773,9 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:121
 msgid ""
-"The cards, their price, lead time or response time and three included lines "
-"come from Central, which is authoritative: check it before publishing. Three "
-"per row on desktop."
+"The cards, their price, their lead time, response time or « Module », and "
+"three included lines come from Central, which is authoritative: check it "
+"before publishing. Three per row on desktop."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:125
@@ -2418,4 +2418,35 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:117
 #: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:119
 msgid "Caption"
+msgstr ""
+
+#: includes/Catalogue/Catalogue.php includes/Plugins/ACF/IncludeFields/CatalogueChoices.php
+msgid "Module"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php
+msgid "Modules"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php
+msgid ""
+"Optional. Modules added to the package: their price adds up to its own. A "
+"module the package does not accept in Central is left out."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php
+msgid "Selection"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php
+msgid ""
+"Packages, modules and retainers of any platform, one card each, in the order "
+"of the field."
+msgstr ""
+
+#. translators: %s: monthly amount, e.g. « €190 ».
+#: includes/Catalogue/Catalogue.php
+#, php-format
+msgctxt "offer price"
+msgid "From %s excl. VAT per month"
 msgstr ""
