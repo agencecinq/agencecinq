@@ -1,6 +1,6 @@
 {
 	"name": "@agencecinq/agencecinq",
-	"version": "1.0.0",
+	"version": "1.10.0",
 	"description": "WordPress theme for the Agence Cinq website",
 	"type": "module",
 	"homepage": "https://github.com/agencecinq/agencecinq/blob/master/README.md",
@@ -19,31 +19,30 @@
 		"build": "vite build"
 	},
 	"devDependencies": {
-		"@tailwindcss/postcss": "^4.3.3",
-		"@tailwindcss/vite": "^4.3.3",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@tailwindcss/vite": "^4.3.5",
 		"@zackad/prettier-plugin-twig": "github:agencecinq/prettier-plugin-twig#v1.2.2",
-		"laravel-vite-plugin": "^3.2.0",
+		"laravel-vite-plugin": "^3.2.1",
 		"lightningcss": "^1.33.0",
-		"postcss": "^8.5.32",
-		"prettier": "^3.9.10",
+		"postcss": "^8.5.34",
+		"prettier": "^3.10.2",
 		"prettier-plugin-tailwindcss": "^0.8.1",
-		"vite": "^8.3.5",
+		"vite": "^8.4.1",
 		"vite-plugin-compression": "^0.5.1",
 		"vite-svg-sprite-wrapper": "^1.5.0"
 	},
 	"dependencies": {
-		"@agencecinq/accordion": "^4.0.0",
-		"@agencecinq/disclosure-button": "^3.0.1",
-		"@agencecinq/disclosure-navigation": "^3.0.0",
-		"@agencecinq/drawer": "^8.0.0",
-		"@agencecinq/modal": "^6.0.0",
-		"@agencecinq/snake": "^1.0.0",
-		"@agencecinq/switch": "^4.0.0",
-		"@agencecinq/toast": "^1.0.0",
-		"@agencecinq/utils": "^8.0.0",
-		"@agencecinq/windowsplitter": "^3.0.0",
-		"invokers-polyfill": "^1.0.4",
+		"@agencecinq/accordion": "^4.3.1",
+		"@agencecinq/disclosure-button": "^3.2.0",
+		"@agencecinq/disclosure-navigation": "^3.1.5",
+		"@agencecinq/drawer": "^9.1.4",
+		"@agencecinq/modal": "^6.1.4",
+		"@agencecinq/snake": "^1.2.3",
+		"@agencecinq/switch": "^4.1.4",
+		"@agencecinq/toast": "^1.1.4",
+		"@agencecinq/windowsplitter": "^3.1.4",
+		"invokers-polyfill": "^1.0.5",
 		"piecesjs": "^0.5.7",
-		"tailwindcss": "^4.3.3"
+		"tailwindcss": "^4.3.5"
 	}
 }

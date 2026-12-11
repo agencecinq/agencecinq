@@ -3,7 +3,8 @@
  #
  # Figma Section/Page header, the top of a situation, an offer or a case study: the eyebrow, the title, the
  # text, a meta line and two buttons on seven columns, then an optional before and after, the site before
- # in greys above the site after, on the last five.
+ # in greys above the site after, on the last five. With one image only, it shows alone in 4:3, without badge
+ # or greys.
  #
  # @param string title
  # @param string id Optional. Id of the section, the title taking id ~ '-title'.
@@ -17,33 +18,36 @@
  # @param string heading Optional. Tag of the title, 'h1' by default.
  # @param string scheme Optional. Color scheme of the section (includes/schemes.php), the page's by default.
  # @param array classes Optional extra classes, e.g. the paddings.
+ # @param object attributes Optional extra HTML attributes, e.g. { 'data-field': 'hero' }.
  #}
 
 {%- set id = id | default( 'page-header' ) -%}
 {%- set heading = heading | default( 'h1' ) -%}
-{%- set links = links | default( [] ) | filter( link => link.title | default( false ) ) -%}
+{%- set links = links | default( [] ) | filter( link => link.title ) -%}
 {%- set captures =
 	[
 		{
-			image: before.image | default( null ),
+			image: before.image,
 			label: __( 'Before', 'agencecinq' ),
 			dot: false,
 			classes: 'bg-media grayscale',
 		},
 		{
-			image: after.image | default( null ),
+			image: after.image,
 			label: __( 'After', 'agencecinq' ),
 			dot: true,
 			classes: 'bg-elevated',
 		},
 	] | filter( capture => capture.image )
 -%}
+{%- set single = ( captures | length ) == 1 -%}
 
 <section
 	id="{{ id }}"
-	data-scheme="{{ scheme | default( '' ) }}"
-	class="{{ html_classes( classes | default( [] ) | join( ' ' ) ) }}"
+	data-scheme="{{ scheme }}"
+	class="{{ html_classes( classes | join( ' ' ) ) }}"
 	aria-labelledby="{{ id }}-title"
+	{{ html_attr( attributes ) }}
 >
 	<div class="layout-grid container items-start gap-y-8">
 		<div class="col-span-full flex flex-col items-start gap-5 lg:col-span-7 lg:gap-6">
@@ -83,8 +87,8 @@
 					<figure
 						class="{{
 							html_classes(
-								'border-default relative aspect-30/11 overflow-hidden rounded-md border',
-								capture.classes
+								'border-default relative overflow-hidden rounded-md border',
+								single ? 'bg-elevated aspect-4/3' : 'aspect-30/11 ' ~ capture.classes
 							)
 						}}"
 					>
@@ -100,19 +104,21 @@
 								with_context: false
 							)
 						-}}
-						<figcaption class="absolute top-3 left-3">
-							{{-
-								include(
-									'components/badge.html.twig',
-									{
-										title: capture.label,
-										dot: capture.dot,
-										classes: [ 'bg-default' ],
-									},
-									with_context: false
-								)
-							-}}
-						</figcaption>
+						{%- if not single -%}
+							<figcaption class="absolute top-3 left-3">
+								{{-
+									include(
+										'components/badge.html.twig',
+										{
+											title: capture.label,
+											dot: capture.dot,
+											classes: [ 'bg-default' ],
+										},
+										with_context: false
+									)
+								-}}
+							</figcaption>
+						{%- endif -%}
 					</figure>
 				{%- endfor -%}
 			</div>

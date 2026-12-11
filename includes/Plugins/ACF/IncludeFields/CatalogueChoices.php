@@ -70,6 +70,43 @@ class CatalogueChoices {
 	}
 
 	/**
+	 * Module ids, labelled with their platform, name and price.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function modules(): array {
+		$choices = array();
+
+		foreach ( self::catalogue()?->modules() ?? array() as $module ) {
+			$choices[ $module['id'] ] = sprintf( '%s · %s · %s', $module['category']['label'] ?? '', $module['name'] ?? '', Catalogue::price( $module, true ) );
+		}
+
+		return $choices;
+	}
+
+	/**
+	 * Ids of every package, module and retainer, labelled with their kind, for a selection across them.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function lines(): array {
+		$kinds   = array(
+			__( 'Package', 'agencecinq' )  => self::package_ids(),
+			__( 'Module', 'agencecinq' )   => self::modules(),
+			__( 'Retainer', 'agencecinq' ) => self::retainers(),
+		);
+		$choices = array();
+
+		foreach ( $kinds as $kind => $lines ) {
+			foreach ( $lines as $id => $label ) {
+				$choices[ $id ] = sprintf( '%s · %s', $kind, $label );
+			}
+		}
+
+		return $choices;
+	}
+
+	/**
 	 * Retainer ids, labelled with their range and tier.
 	 *
 	 * @return array<string, string>

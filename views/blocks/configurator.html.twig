@@ -53,7 +53,7 @@
 			{%- for option in catalogue.packages( item.id ) %}
 				{%- set when %}#{{ block.id }}:has([name="platform"][value="{{ item.id | e( 'css' ) }}"]:checked):has([name="package[{{ item.id | e( 'css' ) }}]"][value="{{ option.code | e( 'css' ) }}"]:checked){% endset %}
 				{{ when }} [data-packages]:not([data-packages~="{{ item.id | e( 'css' ) }}:{{ option.code | e( 'css' ) }}"]) { display: none; }
-				{%- if not ( catalogue.modules( option ) | length ) %}
+				{%- if not ( catalogue.package_modules( option ) | length ) %}
 					{{ when }} :is(#{{ block.id }}-modules, #{{ modules_help_id }}) { display: none; }
 					{{ when }} #{{ block.id }}-modules-empty { display: block; }
 				{%- endif %}
@@ -138,11 +138,11 @@
 													name: 'package[' ~ item.id ~ ']',
 													value: option.code,
 													title: option.name,
-													price: option | price( true ),
+													price: catalogue.price( option, true ),
 													checked: option.id == checked[ item.id ].id,
 													attributes: {
 														'data-name': option.name,
-														'data-label': option | price( true ),
+														'data-label': catalogue.price( option, true ),
 														'data-price': option.priceExclVat ?? '',
 														'data-mode': catalogue.mode( option ),
 													},
@@ -183,10 +183,10 @@
 													name: 'modules[]',
 													value: module.id,
 													title: module.name,
-													price: module | price( true ),
+													price: catalogue.price( module, true ),
 													attributes: {
 														'data-name': module.name,
-														'data-label': module | price( true ),
+														'data-label': catalogue.price( module, true ),
 														'data-price': module.priceExclVat ?? '',
 														'data-mode': catalogue.mode( module ),
 													},
@@ -227,7 +227,7 @@
 										'components/price-line.html.twig',
 										{
 											label: __( 'Package %s', 'agencecinq' ) | format( package.name ),
-											value: package | price( true ),
+											value: catalogue.price( package, true ),
 										},
 										with_context: false
 									)
@@ -251,7 +251,7 @@
 										'components/price-line.html.twig',
 										{
 											label: block.estimate.total,
-											value: package | price( true ),
+											value: catalogue.price( package, true ),
 											total: true,
 										},
 										with_context: false

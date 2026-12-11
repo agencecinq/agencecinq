@@ -54,7 +54,7 @@ final class Estimate {
 			$package,
 			array_values(
 				array_filter(
-					$catalogue->modules( $package ),
+					$catalogue->package_modules( $package ),
 					static fn( array $module ): bool => in_array( (string) ( $module['id'] ?? '' ), $module_ids, true )
 				)
 			)
@@ -65,26 +65,10 @@ final class Estimate {
 	 * Total, shaped as a catalogue line for Catalogue::price(): the sum of the prices, nothing else.
 	 * One « from » line makes it a floor, one « on quote » line makes it a quote.
 	 *
-	 * @return array{priceExclVat: float, priceMode: array{id: string}}
+	 * @return array{priceExclVat: float|null, priceMode: array{id: string}}
 	 */
 	public function total(): array {
-		$amount = 0.0;
-		$mode   = Catalogue::FIRM;
-
-		foreach ( array( $this->package, ...$this->modules ) as $line ) {
-			$price = $line['priceExclVat'] ?? null;
-
-			if ( Catalogue::QUOTE === Catalogue::mode( $line ) || ! is_numeric( $price ) ) {
-				$mode = Catalogue::QUOTE;
-				continue;
-			}
-
-			$amount += (float) $price;
-
-			if ( Catalogue::FROM === Catalogue::mode( $line ) && Catalogue::FIRM === $mode ) {
-				$mode = Catalogue::FROM;
-			}
-		}
+		list( $amount, $mode ) = Catalogue::total( array( $this->package, ...$this->modules ) );
 
 		return array(
 			'priceExclVat' => $amount,

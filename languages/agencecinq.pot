@@ -27,7 +27,7 @@ msgctxt "price long label"
 msgid "%s excl. VAT"
 msgstr ""
 
-#: includes/Catalogue/Catalogue.php:278 includes/Catalogue/Catalogue.php:336 views/blocks/configurator.html.twig:75
+#: includes/Catalogue/Catalogue.php:278 includes/Catalogue/Catalogue.php:336
 msgid "On quote"
 msgstr ""
 
@@ -46,7 +46,7 @@ msgid "%s excl. VAT per month"
 msgstr ""
 
 #. translators: %s: amount, e.g. « €6,000 ».
-#: includes/Catalogue/Catalogue.php:344 views/blocks/configurator.html.twig:74
+#: includes/Catalogue/Catalogue.php:344
 #, php-format
 msgctxt "price short label"
 msgid "From %s"
@@ -249,6 +249,8 @@ msgstr ""
 msgid "Enter the lead of the case study"
 msgstr ""
 
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:103
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:105
 msgid "Image"
 msgstr ""
 
@@ -451,13 +453,13 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/ContactDetails.php:95
 #: includes/Plugins/ACF/IncludeFields/Layouts/ContactDetails.php:97
 #: includes/Plugins/ACF/IncludeFields/Layouts/SignupForm.php:91
-#: includes/Plugins/ACF/IncludeFields/Layouts/SignupForm.php:93 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:144
+#: includes/Plugins/ACF/IncludeFields/Layouts/SignupForm.php:93
 msgid "Note"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Steps.php:29
 #: includes/Plugins/ACF/IncludeFields/Layouts/Steps.php:85
-#: includes/Plugins/ACF/IncludeFields/Layouts/Steps.php:87 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:47
+#: includes/Plugins/ACF/IncludeFields/Layouts/Steps.php:87
 msgid "Steps"
 msgstr ""
 
@@ -472,7 +474,6 @@ msgstr ""
 msgid "Eyebrow"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:149 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:150 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:156
 msgid "Catalogue"
 msgstr ""
 
@@ -961,7 +962,7 @@ msgstr ""
 msgid "Package"
 msgstr ""
 
-#: views/components/consent.html.twig:41 views/blocks/configurator.html.twig:348
+#: views/components/consent.html.twig:41
 msgid "Privacy policy"
 msgstr ""
 
@@ -1226,8 +1227,8 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:87
 msgid ""
 "Name a private repository only with the written consent of its client. "
-"Without a name, a private repository shows as « Private client », a public "
-"one under its GitHub name."
+"Without a name, a private repository is left out of the latest "
+"contributions, a public one shows under its GitHub name."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:91
@@ -1243,31 +1244,27 @@ msgstr ""
 msgid "e.g. Milia Matcha"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:18
+#: views/blocks/activity-log.html.twig:23
 msgid "WordPress plugin updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:19
+#: views/blocks/activity-log.html.twig:24
 msgid "WordPress theme updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:20
+#: views/blocks/activity-log.html.twig:25
 msgid "Shopify theme updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:60
-msgid "Private client"
-msgstr ""
-
-#: views/blocks/activity-log.html.twig:63
+#: views/blocks/activity-log.html.twig:77
 msgid "Code updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:64
+#: views/blocks/activity-log.html.twig:78
 msgid "Open source code updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:87
+#: views/blocks/activity-log.html.twig:101
 msgid "Releases, last 6 months"
 msgstr ""
 
@@ -1448,7 +1445,7 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php:157
 msgid ""
 "Optional. The monthly follow-up after the package: its price, then the price "
-"per month."
+"per month. Without a package, the card shows the price per month alone."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php:171
@@ -1730,8 +1727,9 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/PageHeader.php:137
 msgid ""
 "Optional reduced before and after, on the right: the site before, in greys, "
-"above the site after, same framing. Each alternative, in the media library, "
-"describes its page."
+"above the site after, same framing. With one image only, before or after, it "
+"shows alone in 4:3. Each alternative, in the media library, describes its "
+"page."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/LinkGrid.php:29
@@ -1775,9 +1773,9 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:121
 msgid ""
-"The cards, their price, lead time or response time and three included lines "
-"come from Central, which is authoritative: check it before publishing. Three "
-"per row on desktop."
+"The cards, their price, their lead time, response time or « Module », and "
+"three included lines come from Central, which is authoritative: check it "
+"before publishing. Three per row on desktop."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php:125
@@ -2185,7 +2183,8 @@ msgstr ""
 msgid "All posts by %s"
 msgstr ""
 
-#: views/pages/single-post.html.twig:122
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:52
+#: views/pages/single-post.html.twig:126
 msgid "Read next"
 msgstr ""
 
@@ -2327,6 +2326,155 @@ msgstr ""
 msgid "Updated on %s"
 msgstr ""
 
+#: includes/Plugins/ACF/Init.php:83
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:53
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:87
+msgid "Posts archive"
+msgstr ""
+
+#: includes/Plugins/ACF/Init.php:84
+msgid "Archive"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:67
+msgid "Under the title of the blog, and of the categories without a description. An author has their biography instead."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:75
+msgid "After the posts of the blog, of its categories and of its authors. The Signup form also closes every post."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:61
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:63
+msgid "Description"
+msgstr ""
+
+#: views/pages/archive-page.html.twig:108
+msgid "No posts found."
+msgstr ""
+
+#: views/components/trustfolio.html.twig:16
+msgid "Customer reviews on Trustfolio"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:29
+msgid "Post row"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PostRow.php:76
+msgid ""
+"Up to three, in one row on desktop. None chosen: the three latest posts, "
+"other than the current page."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:102
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:104
+msgid "Anchor"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:106
+msgid ""
+"Optional. Id of the section, to link to it from a button or a menu: « criteria "
+"» is reached with #criteria. Written in lowercase, without accents or spaces."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:108
+msgid "e.g. criteria"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:29
+msgid "Gallery"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:52
+msgid "The theme stays in charge"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:60
+msgid "Optional: without a title, the images follow the previous block."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:61
+msgid "3 ways to show the same duration."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:87
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:88
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:93
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:95
+msgid "Images"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:98
+msgid "Add Image"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:99
+msgid ""
+"Three per row on desktop, in 16:10. Each alternative, in the media library, "
+"describes its image; the caption says what it shows."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:117
+#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:119
+msgid "Caption"
+msgstr ""
+
+#: includes/Catalogue/Catalogue.php includes/Plugins/ACF/IncludeFields/CatalogueChoices.php
+msgid "Module"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php
+msgid "Modules"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ActionCards.php
+msgid ""
+"Optional. Modules added to the package: their price adds up to its own. A "
+"module the package does not accept in Central is left out."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php
+msgid "Selection"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/PricingTable.php
+msgid ""
+"Packages, modules and retainers of any platform, one card each, in the order "
+"of the field."
+msgstr ""
+
+#. translators: %s: monthly amount, e.g. « €190 ».
+#: includes/Catalogue/Catalogue.php
+#, php-format
+msgctxt "offer price"
+msgid "From %s excl. VAT per month"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Source"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Written cards"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Three per row on desktop, four when there are exactly four. The image carries information: write its alternative in the media library. Without a link, the card ends with its text."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Shown at 16:10."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Sign 1 · cost of changes"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Optional. Its label reads on its own."
+msgstr ""
+
 #. translators: 1: platform, 2: package name, 3: price.
 #: includes/Catalogue/Estimate.php:113
 #, php-format
@@ -2348,7 +2496,8 @@ msgctxt "estimate total line"
 msgid "Total: %s"
 msgstr ""
 
-#: includes/Catalogue/EstimateRequest.php:125 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:96
+#: includes/Catalogue/EstimateRequest.php:125
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:96
 msgctxt "estimate error"
 msgid "This e-mail address looks incomplete. Example: name@company.com"
 msgstr ""
@@ -2384,7 +2533,9 @@ msgstr ""
 
 #: includes/Catalogue/EstimateRequest.php:190
 msgctxt "estimate email"
-msgid "This estimate lists your configuration line by line. The firm price is set after the diagnosis, on a written scope."
+msgid ""
+"This estimate lists your configuration line by line. The firm price is set "
+"after the diagnosis, on a written scope."
 msgstr ""
 
 #: includes/Catalogue/EstimateRequest.php:191
@@ -2466,7 +2617,9 @@ msgid "Modules help"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:53
-msgid "The modules your package accepts. Each price is added as is, with no markup and no cap."
+msgid ""
+"The modules your package accepts. Each price is added as is, with no markup "
+"and no cap."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:57
@@ -2478,10 +2631,13 @@ msgid "The modules of this package are chosen with us, during the call."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:59
-msgid "Shown instead of the modules when the catalogue lists none for the package."
+msgid ""
+"Shown instead of the modules when the catalogue lists none for the package."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:65 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:66 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:72
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:65
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:66
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:72
 msgid "Estimate"
 msgstr ""
 
@@ -2518,7 +2674,9 @@ msgid "Some items are priced in a meeting"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:88
-msgid "Shown when a line is « from » or « on quote »: the total is then a floor or a quote."
+msgid ""
+"Shown when a line is « from » or « on quote »: the total is then a floor or "
+"a quote."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:90
@@ -2541,7 +2699,8 @@ msgstr ""
 msgid "E-mail error"
 msgstr ""
 
-#: includes/Catalogue/EstimateRequest.php:125 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:96
+#: includes/Catalogue/EstimateRequest.php:125
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:96
 msgid "This e-mail address looks incomplete. Example: name@company.com"
 msgstr ""
 
@@ -2562,11 +2721,16 @@ msgid "Privacy notice"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:104
-msgid "Your e-mail is used to send you this estimate and to get back to you about your project. No newsletter, no resale. Kept for 3 years, deleted on request."
+msgid ""
+"Your e-mail is used to send you this estimate and to get back to you about "
+"your project. No newsletter, no resale. Kept for 3 years, deleted on request."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:105
-msgid "Followed by a link to the privacy policy page (Settings › Privacy). Say every use of the address: no checkbox is needed while it only serves this estimate and the follow-up on the project."
+msgid ""
+"Followed by a link to the privacy policy page (Settings › Privacy). Say "
+"every use of the address: no checkbox is needed while it only serves this "
+"estimate and the follow-up on the project."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:110
@@ -2574,10 +2738,14 @@ msgid "Notice"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:111
-msgid "This is an estimate, not a quote. The firm price is set after the diagnosis, on a written scope."
+msgid ""
+"This is an estimate, not a quote. The firm price is set after the diagnosis, "
+"on a written scope."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:117 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:118 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:124
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:117
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:118
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:124
 msgid "Confirmation"
 msgstr ""
 
@@ -2590,7 +2758,9 @@ msgid "Message"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:131
-msgid "Your estimate of {total} has just been sent to {email}. Keep it: it lists every line of your configuration and is the basis of our discussion."
+msgid ""
+"Your estimate of {total} has just been sent to {email}. Keep it: it lists "
+"every line of your configuration and is the basis of our discussion."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:132
@@ -2626,7 +2796,9 @@ msgid "Next step text"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:141
-msgid "We look at your site live, tell you whether we are the right people for it, and start from your estimate: nothing to explain twice."
+msgid ""
+"We look at your site live, tell you whether we are the right people for it, "
+"and start from your estimate: nothing to explain twice."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:142
@@ -2637,7 +2809,8 @@ msgstr ""
 msgid "No agency pitch: we talk about your project."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:160 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:162
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:160
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:162
 msgid "Platform checked on load"
 msgstr ""
 
@@ -2645,7 +2818,8 @@ msgstr ""
 msgid "Defaults to the first platform of the catalogue."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:172 includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:174
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:172
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:174
 msgid "Package checked on load"
 msgstr ""
 
@@ -2654,7 +2828,8 @@ msgid "Defaults to the first package of the platform."
 msgstr ""
 
 #. translators: %s: package name.
-#: views/blocks/configurator.html.twig:73 views/blocks/configurator.html.twig:229
+#: views/blocks/configurator.html.twig:73
+#: views/blocks/configurator.html.twig:229
 #, php-format
 msgid "Package %s"
 msgstr ""
@@ -2664,7 +2839,9 @@ msgid "The sending failed. Please check your connection and try again."
 msgstr ""
 
 #. translators: %02d: step number.
-#: views/blocks/configurator.html.twig:91 views/blocks/configurator.html.twig:123 views/blocks/configurator.html.twig:167
+#: views/blocks/configurator.html.twig:91
+#: views/blocks/configurator.html.twig:123
+#: views/blocks/configurator.html.twig:167
 #, php-format
 msgid "Step %02d"
 msgstr ""

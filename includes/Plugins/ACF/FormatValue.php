@@ -25,7 +25,8 @@ class FormatValue implements Service {
 	}
 
 	/**
-	 * Formats the blocks value
+	 * Formats the blocks value: gives each block the id of its section, its anchor when it has one, made unique
+	 * on the page, otherwise an id generated from its layout.
 	 *
 	 * @param array<int, array<string, mixed>> $value   The flexible content value (array of layouts).
 	 * @param int|string                       $post_id The post ID (or 'option' for options).
@@ -37,12 +38,22 @@ class FormatValue implements Service {
 			return $value;
 		}
 
+		$anchors = array();
+
 		foreach ( $value as &$layout ) {
 			if ( empty( $layout['acf_fc_layout'] ) ) {
 				continue;
 			}
 
-			$layout['id'] = 'block-' . str_replace( '_', '-', $layout['acf_fc_layout'] ) . '-' . uniqid();
+			$anchor = sanitize_title( (string) ( $layout['layout']['anchor'] ?? '' ) );
+
+			if ( '' === $anchor ) {
+				$layout['id'] = 'block-' . str_replace( '_', '-', $layout['acf_fc_layout'] ) . '-' . uniqid();
+				continue;
+			}
+
+			$anchors[ $anchor ] = ( $anchors[ $anchor ] ?? 0 ) + 1;
+			$layout['id']       = 1 === $anchors[ $anchor ] ? $anchor : $anchor . '-' . $anchors[ $anchor ];
 		}
 
 		return $value;

@@ -134,7 +134,7 @@ class PageHeader {
 					'aria-label'   => __( 'Before', 'agencecinq' ),
 					'type'         => 'group',
 					'layout'       => 'block',
-					'instructions' => __( 'Optional reduced before and after, on the right: the site before, in greys, above the site after, same framing. Each alternative, in the media library, describes its page.', 'agencecinq' ),
+					'instructions' => __( 'Optional reduced before and after, on the right: the site before, in greys, above the site after, same framing. With one image only, before or after, it shows alone in 4:3. Each alternative, in the media library, describes its page.', 'agencecinq' ),
 					'wrapper'      => array(
 						'width' => 6 * 100 / 12,
 					),

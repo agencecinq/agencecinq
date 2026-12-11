@@ -9,7 +9,7 @@ WordPress theme for [agencecinq.com](https://agencecinq.com) (Timber/Twig, Vite,
 - **CSS**: Tailwind CSS v4 in pure CSS. Design tokens live in `@theme` (`src/stylesheets/theme.css`), with the code syntax of the variables on the Fondations page of the Figma file « CINQ · Site · Conception 2027 ».
 - **Fonts**: Inter and JetBrains Mono are self-hosted (latin woff2 in `src/fonts/`, `@font-face` in `src/stylesheets/base/font-face.css`), preloaded from `Enqueue::preload_resources()`. No request to Google Fonts.
 - **JS**: TypeScript components in `src/scripts/components/`, loaded by `piecesjs` when their element is in the page.
-- **Packages**: `@agencecinq/accordion`, `@agencecinq/disclosure-button`, `@agencecinq/disclosure-navigation`, `@agencecinq/drawer`, `@agencecinq/modal`, `@agencecinq/snake`, `@agencecinq/switch`, `@agencecinq/toast`, `@agencecinq/utils`, `@agencecinq/windowsplitter`; `invokers-polyfill` loads only where the browser lacks invoker commands.
+- **Packages**: `@agencecinq/accordion`, `@agencecinq/disclosure-button`, `@agencecinq/disclosure-navigation`, `@agencecinq/drawer`, `@agencecinq/modal`, `@agencecinq/snake`, `@agencecinq/switch`, `@agencecinq/toast`, `@agencecinq/windowsplitter`; `invokers-polyfill` loads only where the browser lacks invoker commands, before the drawer and the modal.
 - **PHP**: OOP, PSR-4 (`AgenceCinq\` → `includes/`), WordPress Coding Standards (`phpcs.xml`).
 - **Fields**: ACF groups in PHP under `includes/Plugins/ACF/IncludeFields/` (layouts in `Layouts/`).
 - **i18n**: text domain `agencecinq`, files in `languages/`.
@@ -47,12 +47,11 @@ Layouts are registered in `BlocksFields` and rendered via `views/blocks/blocks.h
 | Link columns    | `link-columns.html.twig`    |
 | Link grid       | `link-grid.html.twig`       |
 | Link row        | `link-row.html.twig`        |
-| Listing header  | `listing-header.html.twig`  |
 | Logo wall       | `logo-wall.html.twig`       |
 | Numbered list   | `numbered-list.html.twig`   |
 | Page header     | `page-header.html.twig`     |
 | Portrait grid   | `portrait-grid.html.twig`   |
-| Post grid       | `post-grid.html.twig`       |
+| Post row        | `post-row.html.twig`        |
 | Price breakdown | `price-breakdown.html.twig` |
 | Pricing table   | `pricing-table.html.twig`   |
 | Quote           | `quote.html.twig`           |
@@ -66,7 +65,7 @@ Paddings default to 104 px top and bottom, ×0.75 on mobile; the color scheme of
 
 - **Default pages** (legal pages): `components/page-header.html.twig` (eyebrow, title, excerpt and links via `PageFields`), then the WordPress editor as Rich text, then optional flexible blocks. Richer layouts use the **Blocks** page template.
 - **Case studies**: the archive shows the blocks of the page set in **Settings › Reading › Case studies page**; a case study opens with the Page header from its hero fields (`CaseStudyFields`), then its blocks. Case study categories only sort them in the admin.
-- **Blog**: the blog, its categories and its authors show the blocks of the page for posts (Listing header, Post grid, Signup form). A post (`views/pages/single-post.html.twig`) ends with its author, the posts to read next and the Signup form of the page for posts. Authors have a Job and a Portrait (`UserFields`).
+- **Blog**: `home.php`, `category.php` and `author.php` render `views/pages/archive-page.html.twig`: the Listing header, the Post grid, then the blocks of **Posts › Archive** (`ArchivePostsFields`: one group, `get_field( 'archive_posts', 'option' )`, with its `description` and its `blocks`), such as the Signup form. Each entry point passes them as `post`: the title of the page for posts, the name of the category or of the author; the description of the category or else of Posts › Archive, or the biography of the author, with their Job and their Portrait (`UserFields`). `home.php` and `category.php` pass the `categories` as filters, and `category.php` the `category` to mark its own; without it, All posts is current. A post (`views/pages/single-post.html.twig`) ends with its author, the posts to read next (`components/post-row.html.twig`, shared with the Post row block) and the Signup form of Posts › Archive.
 - **404**: the Status message over the snake, its texts in the theme options.
 - **Maintenance**: while the [CINQ Maintenance](https://github.com/agencecinq/cinq-wp-maintenance) mu-plugin answers visitors with a 503, `maintenance.php` renders the Status message between the header and the footer without navigation (`navigation: false`).
 - **Sitemap**: the Link columns block shows the Sitemap Menu location.
@@ -75,9 +74,9 @@ Paddings default to 104 px top and bottom, ×0.75 on mobile; the color scheme of
 
 ## Workflows (AI-assisted)
 
-Cursor rules in `.cursor/rules/`:
+Claude Code instructions (`CLAUDE.md`, `.claude/rules/`, `.claude/skills/`):
 
-- `theme-cinq` (always on): stack, conventions, WPCS, living DO/DONT list.
+- `CLAUDE.md` (always loaded): stack, conventions, WPCS, living DO/DONT list.
 - `design-tokens`: colors, typography, rem/em — no hardcoded values.
 - `twig-components`: guards and param naming in reusable Twig components.
 - `twig-wpcs`: Twig filter spacing compatible with Prettier.
@@ -170,7 +169,7 @@ rm -rf vendor/timber/timber/cache/*
 
 ```
 agencecinq/
-├── .cursor/             # Rules + skills
+├── .claude/             # Rules + skills
 ├── .github/workflows/   # Release on tag v*
 ├── includes/            # PHP (Setup/, GitHub/, Models/, Plugins/ACF/, Post/, …)
 ├── languages/           # i18n

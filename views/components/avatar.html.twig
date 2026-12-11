@@ -2,7 +2,8 @@
  # Components: Avatar
  #
  # Round portrait, decorative when the name is written next to it (empty alt).
- # Without an image, an empty bg-media disc keeps the place.
+ # The disc is the box a flex parent sizes: the image fills it, and without an
+ # image the empty bg-media disc keeps the place.
  #
  # @param array|int image Optional. Image object, attachment ID or placeholder array (see components/image.html.twig).
  # @param string size Optional. 'small' (40 px, default) or 'large' (88 px).
@@ -12,12 +13,15 @@
 
 {%- set classes =
 	[
-		'bg-media shrink-0 rounded-full',
+		'bg-media block shrink-0 overflow-hidden rounded-full',
 		( size | default( 'small' ) ) == 'large' ? 'size-22' : 'size-10',
 	] | merge( classes | default( [] ) )
 -%}
 
-{%- if image -%}
+<span
+	class="{{ html_classes( classes | join( ' ' ) ) }}"
+	{{ html_attr( image ? {} : { 'aria-hidden': 'true' } ) }}
+>
 	{{-
 		include(
 			'components/image.html.twig',
@@ -25,11 +29,9 @@
 				image: image,
 				alt: alt | default( '' ),
 				size: 'medium',
-				classes: classes | merge( [ 'object-cover' ] ),
+				classes: [ 'size-full object-cover' ],
 			},
 			with_context: false
 		)
 	-}}
-{%- else -%}
-	<span class="{{ html_classes( classes | join( ' ' ) ) }}" aria-hidden="true"></span>
-{%- endif -%}
+</span>

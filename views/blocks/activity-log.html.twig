@@ -3,7 +3,8 @@
  #
  # Figma Section/Activity log: the three repositories pushed last on eight columns, then the commits of the
  # default branches per day over 26 weeks, a decorative grid that its legend names, right-aligned on the
- # last four. A private repository shows its client only when the block names it.
+ # last four. A private repository appears only when the block names it, with the consent of its client;
+ # the grid counts every repository.
  #}
 
 {%- set activity = github_activity() -%}
@@ -13,6 +14,11 @@
 	| filter( project => project.repository and project.name ) -%}
 	{%- set names = names | merge( { ( project.repository ): project.name } ) -%}
 {%- endfor -%}
+{%- set repositories =
+	activity.repositories
+		| filter( repository => not repository.private or names[ repository.name ] is defined )
+		| slice( 0, 3 )
+-%}
 {%- set actions = {
 	'wordpress-plugin': __( 'WordPress plugin updated', 'agencecinq' ),
 	'wordpress-theme': __( 'WordPress theme updated', 'agencecinq' ),
@@ -23,9 +29,9 @@
 	'bg-(--text-color-primary)/18',
 	'bg-accent-default/90',
 ] -%}
-{%- set heading = block.content.heading | default( 'h2' ) -%}
+{%- set heading = block.content.heading -%}
 
-{%- if activity.repositories | length -%}
+{%- if repositories | length -%}
 	{{-
 		include(
 			'blocks/_layout.html.twig',
@@ -38,7 +44,7 @@
 
 	<section
 		id="{{ block.id }}"
-		data-scheme="{{ block.layout.color_scheme | default( '' ) }}"
+		data-scheme="{{ block.layout.color_scheme }}"
 		class="border-default border-t"
 		{{ block.content.title ? 'aria-labelledby="' ~ block.id ~ '-title"' }}
 	>
@@ -58,7 +64,7 @@
 				{%- endif -%}
 
 				<ul class="flex flex-col gap-4 lg:flex-row lg:gap-8">
-					{%- for repository in activity.repositories | slice( 0, 3 ) -%}
+					{%- for repository in repositories -%}
 						{%- set type =
 							repository.topics | filter( topic => actions[ topic ] is defined ) | first
 						-%}
@@ -66,9 +72,7 @@
 							include(
 								'components/activity-entry.html.twig',
 								{
-									project: names[ repository.name ] | default(
-										repository.private ? __( 'Private client', 'agencecinq' ) : repository.name
-									),
+									project: names[ repository.name ] | default( repository.name ),
 									action: repository.private
 										? actions[ type ] | default( __( 'Code updated', 'agencecinq' ) )
 										: __( 'Open source code updated', 'agencecinq' ),

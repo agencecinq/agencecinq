@@ -117,27 +117,18 @@
 
 		{%- if related | length -%}
 			<section class="border-default border-t py-14 lg:py-26" aria-labelledby="post-row-title">
-				<div class="container flex flex-col gap-6 lg:gap-10">
-					<h2 id="post-row-title" class="text-title-xl text-primary">
-						{{- __( 'Read next', 'agencecinq' ) -}}
-					</h2>
-					<ul class="layout-grid gap-y-8">
-						{%- for item in related -%}
-							<li class="col-span-full lg:col-span-4">
-								{{-
-									include(
-										'components/article-card.html.twig',
-										{
-											post: item,
-											heading: 'h3',
-											sizes: '(min-width: 90rem) 24.8rem, (min-width: 64rem) calc((100vw - 15.5rem) / 3), calc(100vw - 2.5rem)',
-										},
-										with_context: false
-									)
-								-}}
-							</li>
-						{%- endfor -%}
-					</ul>
+				<div class="container">
+					{{-
+						include(
+							'components/post-row.html.twig',
+							{
+								posts: related,
+								title: __( 'Read next', 'agencecinq' ),
+								id: 'post-row-title',
+							},
+							with_context: false
+						)
+					-}}
 				</div>
 			</section>
 		{%- endif -%}

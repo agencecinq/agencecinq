@@ -118,7 +118,7 @@ class PricingTable {
 					'aria-label'   => __( 'Catalogue', 'agencecinq' ),
 					'type'         => 'group',
 					'layout'       => 'block',
-					'instructions' => __( 'The cards, their price, lead time or response time and three included lines come from Central, which is authoritative: check it before publishing. Three per row on desktop.', 'agencecinq' ),
+					'instructions' => __( 'The cards, their price, their lead time, response time or « Module », and three included lines come from Central, which is authoritative: check it before publishing. Three per row on desktop.', 'agencecinq' ),
 					'sub_fields'   => array(
 						array(
 							'key'           => 'field_' . $key . '_pricing_table_catalogue_source',
@@ -129,6 +129,7 @@ class PricingTable {
 							'choices'       => array(
 								'catalogue' => __( 'Packages', 'agencecinq' ),
 								'retainers' => __( 'Retainers', 'agencecinq' ),
+								'selection' => __( 'Selection', 'agencecinq' ),
 							),
 							'default_value' => 'catalogue',
 							'return_format' => 'value',
@@ -137,15 +138,24 @@ class PricingTable {
 							),
 						),
 						array(
-							'key'           => 'field_' . $key . '_pricing_table_catalogue_platform',
-							'label'         => __( 'Platform', 'agencecinq' ),
-							'name'          => 'platform',
-							'aria-label'    => __( 'Platform', 'agencecinq' ),
-							'type'          => 'select',
-							'choices'       => CatalogueChoices::platforms(),
-							'return_format' => 'value',
-							'wrapper'       => array(
+							'key'               => 'field_' . $key . '_pricing_table_catalogue_platform',
+							'label'             => __( 'Platform', 'agencecinq' ),
+							'name'              => 'platform',
+							'aria-label'        => __( 'Platform', 'agencecinq' ),
+							'type'              => 'select',
+							'choices'           => CatalogueChoices::platforms(),
+							'return_format'     => 'value',
+							'wrapper'           => array(
 								'width' => 6 * 100 / 12,
+							),
+							'conditional_logic' => array(
+								array(
+									array(
+										'field'    => 'field_' . $key . '_pricing_table_catalogue_source',
+										'operator' => '!=',
+										'value'    => 'selection',
+									),
+								),
 							),
 						),
 						array(
@@ -164,6 +174,27 @@ class PricingTable {
 										'field'    => 'field_' . $key . '_pricing_table_catalogue_source',
 										'operator' => '==',
 										'value'    => 'catalogue',
+									),
+								),
+							),
+						),
+						array(
+							'key'               => 'field_' . $key . '_pricing_table_catalogue_lines',
+							'label'             => __( 'Lines', 'agencecinq' ),
+							'name'              => 'lines',
+							'aria-label'        => __( 'Lines', 'agencecinq' ),
+							'type'              => 'select',
+							'choices'           => CatalogueChoices::lines(),
+							'multiple'          => 1,
+							'ui'                => 1,
+							'return_format'     => 'value',
+							'instructions'      => __( 'Packages, modules and retainers of any platform, one card each, in the order of the field.', 'agencecinq' ),
+							'conditional_logic' => array(
+								array(
+									array(
+										'field'    => 'field_' . $key . '_pricing_table_catalogue_source',
+										'operator' => '==',
+										'value'    => 'selection',
 									),
 								),
 							),

@@ -2,13 +2,14 @@
  # Blocks: Action cards
  #
  # Figma Section/Action cards: the Section heading, then one Action card per situation, two per row from lg
- # on six columns each. The offer price comes from the Central catalogue: its package as a starting
- # price, or the package then its retainer per month; without Central, the card shows the offer alone.
+ # on six columns each. The offer price comes from the Central catalogue: its package and modules as a
+ # starting price, then its retainer per month, or the retainer alone; without Central, the card shows the
+ # offer alone.
  #}
 
 {%- set cards = block.cards | default( [] ) | filter( card => card.title ) -%}
 {%- set catalogue = cards | length ? catalogue() -%}
-{%- set heading = block.content.heading | default( 'h2' ) -%}
+{%- set heading = block.content.heading -%}
 {%- set title_id = block.id ~ '-title' -%}
 
 {%- if cards | length -%}
@@ -24,7 +25,7 @@
 
 	<section
 		id="{{ block.id }}"
-		data-scheme="{{ block.layout.color_scheme | default( '' ) }}"
+		data-scheme="{{ block.layout.color_scheme }}"
 		{{ html_attr( block.content.title ? { 'aria-labelledby': title_id } ) }}
 	>
 		<div class="container flex flex-col gap-8 lg:gap-14">
@@ -44,8 +45,6 @@
 
 			<ul class="layout-grid gap-y-6">
 				{%- for card in cards -%}
-					{%- set package = catalogue and card.package ? catalogue.line( card.package ) -%}
-					{%- set retainer = package and card.retainer ? catalogue.line( card.retainer ) -%}
 					<li class="col-span-full flex lg:col-span-6">
 						{{-
 							include(
@@ -55,7 +54,7 @@
 									title: card.title,
 									text: card.text,
 									offer: card.offer,
-									price: package ? package | offer_price( retainer ?: null ),
+									price: catalogue ? catalogue.offer( card.package, card.modules, card.retainer ),
 									link: card.link,
 									heading: {
 										h1: 'h2',

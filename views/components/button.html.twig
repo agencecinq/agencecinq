@@ -31,7 +31,7 @@
 				variant == 'text' ? 'text-primary py-1 underline',
 				disabled ? 'pointer-events-none opacity-50',
 				busy ? 'group',
-				classes | default( [] ) | join( ' ' )
+				classes | join( ' ' )
 			)
 		}}"
 		{{
@@ -40,7 +40,7 @@
 				url and target ? { target: target },
 				url and target == '_blank' ? { rel: 'noopener noreferrer' },
 				disabled and not url ? { disabled: true },
-				attributes | default( {} )
+				attributes
 			)
 		}}
 	>
