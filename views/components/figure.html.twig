@@ -1,0 +1,33 @@
+{#
+ # Components: Figure
+ #
+ # Figma Figure: an image in 16:10 on bg-media, its alternative from the media library, then its caption.
+ #
+ # @param int image Attachment ID.
+ # @param string caption Optional.
+ # @param string sizes Optional. Sizes attribute of the image.
+ # @param array classes Optional extra classes.
+ #}
+
+{%- if image -%}
+	<figure class="{{ html_classes( 'flex flex-col gap-3', classes | join( ' ' ) ) }}">
+		<div class="border-default bg-media aspect-16/10 overflow-hidden rounded-md border">
+			{{-
+				include(
+					'components/image.html.twig',
+					{
+						image: image,
+						sizes: sizes,
+						classes: [ 'size-full object-cover' ],
+					},
+					with_context: false
+				)
+			-}}
+		</div>
+		{%- if caption -%}
+			<figcaption class="text-muted text-sm">
+				{{- caption -}}
+			</figcaption>
+		{%- endif -%}
+	</figure>
+{%- endif -%}
