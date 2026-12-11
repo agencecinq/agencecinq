@@ -3,7 +3,8 @@
  #
  # Figma Section/Page header, the top of a situation, an offer or a case study: the eyebrow, the title, the
  # text, a meta line and two buttons on seven columns, then an optional before and after, the site before
- # in greys above the site after, on the last five.
+ # in greys above the site after, on the last five. With one image only, it shows alone in 4:3, without badge
+ # or greys.
  #
  # @param string title
  # @param string id Optional. Id of the section, the title taking id ~ '-title'.
@@ -39,6 +40,7 @@
 		},
 	] | filter( capture => capture.image )
 -%}
+{%- set single = ( captures | length ) == 1 -%}
 
 <section
 	id="{{ id }}"
@@ -85,8 +87,8 @@
 					<figure
 						class="{{
 							html_classes(
-								'border-default relative aspect-30/11 overflow-hidden rounded-md border',
-								capture.classes
+								'border-default relative overflow-hidden rounded-md border',
+								single ? 'bg-elevated aspect-4/3' : 'aspect-30/11 ' ~ capture.classes
 							)
 						}}"
 					>
@@ -102,19 +104,21 @@
 								with_context: false
 							)
 						-}}
-						<figcaption class="absolute top-3 left-3">
-							{{-
-								include(
-									'components/badge.html.twig',
-									{
-										title: capture.label,
-										dot: capture.dot,
-										classes: [ 'bg-default' ],
-									},
-									with_context: false
-								)
-							-}}
-						</figcaption>
+						{%- if not single -%}
+							<figcaption class="absolute top-3 left-3">
+								{{-
+									include(
+										'components/badge.html.twig',
+										{
+											title: capture.label,
+											dot: capture.dot,
+											classes: [ 'bg-default' ],
+										},
+										with_context: false
+									)
+								-}}
+							</figcaption>
+						{%- endif -%}
 					</figure>
 				{%- endfor -%}
 			</div>

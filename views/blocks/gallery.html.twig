@@ -1,0 +1,61 @@
+{#
+ # Blocks: Gallery
+ #
+ # Figma Section/Gallery: the optional Section heading, then one Figure per image, three per row from lg on four
+ # columns each, one under the other on mobile.
+ #}
+
+{%- set images = block.images | default( [] ) | filter( item => item.image ) -%}
+{%- set title_id = block.id ~ '-title' -%}
+
+{%- if images | length -%}
+	{{-
+		include(
+			'blocks/_layout.html.twig',
+			{
+				paddings: block.layout.paddings,
+				id: block.id,
+			}
+		)
+	-}}
+
+	<section
+		id="{{ block.id }}"
+		data-scheme="{{ block.layout.color_scheme }}"
+		{{ html_attr( block.content.title ? { 'aria-labelledby': title_id } ) }}
+	>
+		<div class="container flex flex-col gap-8 lg:gap-14">
+			{{-
+				include(
+					'components/section-heading.html.twig',
+					{
+						eyebrow: block.content.eyebrow,
+						title: block.content.title,
+						text: block.content.text,
+						heading: block.content.heading,
+						id: title_id,
+					},
+					with_context: false
+				)
+			-}}
+
+			<ul class="layout-grid gap-y-6">
+				{%- for item in images -%}
+					<li class="col-span-full lg:col-span-4">
+						{{-
+							include(
+								'components/figure.html.twig',
+								{
+									image: item.image,
+									caption: item.caption,
+									sizes: '(min-width: 90rem) 25rem, (min-width: 64rem) calc((100vw - 15.5rem) / 3), calc(100vw - 2.5rem)',
+								},
+								with_context: false
+							)
+						-}}
+					</li>
+				{%- endfor -%}
+			</ul>
+		</div>
+	</section>
+{%- endif -%}

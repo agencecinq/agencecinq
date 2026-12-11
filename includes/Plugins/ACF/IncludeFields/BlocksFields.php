@@ -21,6 +21,7 @@ use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\ContactDetails;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\Cta;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\DiffColumns;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\FeatureCards;
+use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\Gallery;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\ImageCards;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\LinkColumns;
 use AgenceCinq\Plugins\ACF\IncludeFields\Layouts\LinkGrid;
@@ -63,6 +64,7 @@ class BlocksFields implements Service {
 		Cta::class,
 		DiffColumns::class,
 		FeatureCards::class,
+		Gallery::class,
 		ImageCards::class,
 		LinkColumns::class,
 		LinkGrid::class,
