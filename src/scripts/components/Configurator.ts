@@ -172,12 +172,15 @@ class Configurator extends Piece {
 			}
 		}
 
-		if (this.#total) {
-			this.#total.textContent = {
-				ferme: this.#format.format(amount),
-				a_partir_de: (this.dataset.from ?? "%s").replace("%s", this.#format.format(amount)),
-				sur_devis: this.dataset.quote ?? "",
-			}[mode];
+		const total = {
+			ferme: this.#format.format(amount),
+			a_partir_de: (this.dataset.from ?? "%s").replace("%s", this.#format.format(amount)),
+			sur_devis: this.dataset.quote ?? "",
+		}[mode];
+
+		// The total is a live region: rewriting the same text would announce it again.
+		if (this.#total && this.#total.textContent !== total) {
+			this.#total.textContent = total;
 		}
 
 		this.#firm?.toggleAttribute("hidden", mode !== "ferme");
