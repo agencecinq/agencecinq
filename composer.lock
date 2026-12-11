@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0d9e7ab77cb140ce57353f3d8612ea87",
+    "content-hash": "6239a981f74cac2efc8a076e40d0ad97",
     "packages": [
         {
             "name": "19h47/wp-form-controls",
