@@ -2363,3 +2363,18 @@ msgid ""
 "Up to three, in one row on desktop. None chosen: the three latest posts, "
 "other than the current page."
 msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:102
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:104
+msgid "Anchor"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:106
+msgid ""
+"Optional. Id of the section, to link to it from a button or a menu: « criteria "
+"» is reached with #criteria. Written in lowercase, without accents or spaces."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:108
+msgid "e.g. criteria"
+msgstr ""
