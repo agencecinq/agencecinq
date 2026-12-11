@@ -97,6 +97,16 @@ class ClonesFields implements Service {
 							),
 						),
 					),
+					array(
+						'key'          => 'field_' . $key . '_layout_anchor',
+						'label'        => __( 'Anchor', 'agencecinq' ),
+						'name'         => 'anchor',
+						'aria-label'   => __( 'Anchor', 'agencecinq' ),
+						'type'         => 'text',
+						'instructions' => __( 'Optional. Id of the section, to link to it from a button or a menu: « criteria » is reached with #criteria. Written in lowercase, without accents or spaces.', 'agencecinq' ),
+						'prepend'      => '#',
+						'placeholder'  => __( 'e.g. criteria', 'agencecinq' ),
+					),
 				),
 			),
 			array(
