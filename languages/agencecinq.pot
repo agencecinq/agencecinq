@@ -2450,3 +2450,27 @@ msgstr ""
 msgctxt "offer price"
 msgid "From %s excl. VAT per month"
 msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Source"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Written cards"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Three per row on desktop, four when there are exactly four. The image carries information: write its alternative in the media library. Without a link, the card ends with its text."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Shown at 16:10."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Sign 1 · cost of changes"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php
+msgid "Optional. Its label reads on its own."
+msgstr ""
