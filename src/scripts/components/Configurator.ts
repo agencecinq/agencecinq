@@ -221,7 +221,7 @@ class Configurator extends Piece {
 		}
 	}
 
-	/** The message is written once the dialog is open, so that its status region announces it. */
+	/** The message describes the dialog: it is written before the dialog opens, so that it is read on open. */
 	async #confirm(answer: Answer): Promise<void> {
 		if (!this.#dialog) {
 			return;
@@ -229,13 +229,13 @@ class Configurator extends Piece {
 
 		const message = this.#dialog.querySelector<HTMLElement>("[data-template]");
 
-		await this.#dialog.show();
-
 		if (message) {
 			message.textContent = (message.dataset.template ?? "")
 				.replace("{total}", answer.total ?? "")
 				.replace("{email}", answer.email ?? "");
 		}
+
+		await this.#dialog.show();
 	}
 
 	#toast(message?: string): void {

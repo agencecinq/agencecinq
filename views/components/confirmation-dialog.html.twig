@@ -2,8 +2,8 @@
  # Components: Confirmation dialog
  #
  # Figma Overlay/Confirmation dialog: the Modal that confirms a request has left, then offers the next step.
- # It only informs, so its title takes the focus. A script opens it and writes the message from its
- # data-template once it is open, in a status region, so that it is announced (RGAA 7.5).
+ # It only informs, so its title takes the focus. A script writes the message from its data-template, then
+ # opens it: the message describes the dialog, so it is read with the title on open (RGAA 7.5).
  #
  # @param string id Id of the <dialog>.
  # @param string title
@@ -17,6 +17,7 @@
 		id: id,
 		title: title,
 		focus_title: true,
+		describedby: message ? id ~ '-message',
 		message: message | default( '' ),
 		help: help | default( '' ),
 		next: next | default( {} ),
@@ -24,7 +25,7 @@
 -%}
 	{%- block content -%}
 		<div class="space-y-2">
-			<p class="text-body text-base" role="status" data-template="{{ message }}"></p>
+			<p id="{{ id }}-message" class="text-body text-base" data-template="{{ message }}"></p>
 			{%- if help -%}
 				<p class="text-muted text-sm">{{- help -}}</p>
 			{%- endif -%}
