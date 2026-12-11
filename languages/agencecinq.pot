@@ -1225,8 +1225,8 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:87
 msgid ""
 "Name a private repository only with the written consent of its client. "
-"Without a name, a private repository shows as « Private client », a public "
-"one under its GitHub name."
+"Without a name, a private repository is left out of the latest "
+"contributions, a public one shows under its GitHub name."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ActivityLog.php:91
@@ -1242,31 +1242,27 @@ msgstr ""
 msgid "e.g. Milia Matcha"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:18
+#: views/blocks/activity-log.html.twig:23
 msgid "WordPress plugin updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:19
+#: views/blocks/activity-log.html.twig:24
 msgid "WordPress theme updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:20
+#: views/blocks/activity-log.html.twig:25
 msgid "Shopify theme updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:60
-msgid "Private client"
-msgstr ""
-
-#: views/blocks/activity-log.html.twig:63
+#: views/blocks/activity-log.html.twig:77
 msgid "Code updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:64
+#: views/blocks/activity-log.html.twig:78
 msgid "Open source code updated"
 msgstr ""
 
-#: views/blocks/activity-log.html.twig:87
+#: views/blocks/activity-log.html.twig:101
 msgid "Releases, last 6 months"
 msgstr ""
 
