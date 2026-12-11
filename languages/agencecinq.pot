@@ -2683,8 +2683,14 @@ msgstr ""
 msgid "E-mail label"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:90
-msgid "Your e-mail"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php
+msgid "Your e-mail (required)"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php
+msgid ""
+"The field is required: the label says so, not only the asterisk or the colour "
+"(RGAA 11.10)."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:91

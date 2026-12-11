@@ -87,7 +87,13 @@ class Configurator {
 							__( 'Some items are priced in a meeting', 'agencecinq' ),
 							__( 'Shown when a line is « from » or « on quote »: the total is then a floor or a quote.', 'agencecinq' )
 						),
-						self::text( $prefix . '_estimate', 'email_label', __( 'E-mail label', 'agencecinq' ), __( 'Your e-mail', 'agencecinq' ) ),
+						self::text(
+							$prefix . '_estimate',
+							'email_label',
+							__( 'E-mail label', 'agencecinq' ),
+							__( 'Your e-mail (required)', 'agencecinq' ),
+							__( 'The field is required: the label says so, not only the asterisk or the colour (RGAA 11.10).', 'agencecinq' )
+						),
 						self::text( $prefix . '_estimate', 'email_placeholder', __( 'E-mail example', 'agencecinq' ), __( 'name@company.com', 'agencecinq' ) ),
 						self::text(
 							$prefix . '_estimate',

@@ -2826,9 +2826,17 @@ msgstr ""
 msgid "E-mail label"
 msgstr "Libellé de l’e-mail"
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:90
-msgid "Your e-mail"
-msgstr "Votre e-mail"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php
+msgid "Your e-mail (required)"
+msgstr "Votre e-mail (obligatoire)"
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php
+msgid ""
+"The field is required: the label says so, not only the asterisk or the colour "
+"(RGAA 11.10)."
+msgstr ""
+"Le champ est obligatoire : le libellé le dit, pas seulement l’astérisque ou la "
+"couleur (RGAA 11.10)."
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Configurator.php:91
 msgid "E-mail example"
