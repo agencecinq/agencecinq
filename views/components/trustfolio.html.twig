@@ -22,8 +22,6 @@
 	<iframe
 		src="https://share.trustfolio.co/widgets/{{ id | url_encode }}"
 		title="{{ __( 'Customer reviews on Trustfolio', 'agencecinq' ) }}"
-		class="{{
-			html_classes( 'block h-18 w-55 border-0 scheme-light', classes | default( [] ) | join( ' ' ) )
-		}}"
+		class="{{ html_classes( 'block h-18 w-55 border-0 scheme-light', classes | join( ' ' ) ) }}"
 	></iframe>
 {%- endif -%}

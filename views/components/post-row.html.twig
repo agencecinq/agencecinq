@@ -14,16 +14,9 @@
 
 {%- set heading = heading | default( 'h2' ) -%}
 
-<div
-	class="{{
-		html_classes( 'flex flex-col gap-6 lg:gap-10', classes | default( [] ) | join( ' ' ) )
-	}}"
->
+<div class="{{ html_classes( 'flex flex-col gap-6 lg:gap-10', classes | join( ' ' ) ) }}">
 	{%- if title -%}
-		<{{ heading }}
-			{{ html_attr( { id: id | default( null ) } ) }}
-			class="text-title-xl text-primary"
-		>
+		<{{ heading }} {{ html_attr( { id: id } ) }} class="text-title-xl text-primary">
 			{{- title -}}
 		</{{ heading }}>
 	{%- endif -%}

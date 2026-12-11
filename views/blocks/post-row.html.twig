@@ -37,7 +37,7 @@
 
 	<section
 		id="{{ block.id }}"
-		data-scheme="{{ block.layout.color_scheme | default( '' ) }}"
+		data-scheme="{{ block.layout.color_scheme }}"
 		class="border-default border-t"
 		{{ html_attr( block.content.title ? { 'aria-labelledby': title_id } ) }}
 	>
