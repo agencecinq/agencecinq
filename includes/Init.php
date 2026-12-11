@@ -58,6 +58,8 @@ class Init {
 			Plugins\ACF\IncludeFields\LockContentFields::class,
 			Plugins\ACF\IncludeFields\ServiceFields::class,
 			Plugins\ContactForm7\FormTag::class,
+			// Catalogue.
+			Catalogue\EstimateRequest::class,
 			// GitHub.
 			GitHub\Activity::class,
 			// Yoast.

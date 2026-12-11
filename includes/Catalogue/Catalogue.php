@@ -112,6 +112,47 @@ class Catalogue {
 	}
 
 	/**
+	 * Modules a package accepts, in the order of the API. The package decides, through its moduleIds.
+	 *
+	 * @param array<string, mixed> $package Package.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function package_modules( array $package ): array {
+		$ids = array_map( 'strval', (array) ( $package['moduleIds'] ?? array() ) );
+
+		return array_values(
+			array_filter(
+				$this->modules(),
+				static fn( array $module ): bool => in_array( (string) ( $module['id'] ?? '' ), $ids, true )
+			)
+		);
+	}
+
+	/**
+	 * Modules that at least one package of a platform accepts, in the order of the API, each with the codes of
+	 * those packages under packageCodes.
+	 *
+	 * @param string $platform Platform id.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function platform_modules( string $platform ): array {
+		$modules = array();
+
+		foreach ( $this->packages( $platform ) as $package ) {
+			foreach ( $this->package_modules( $package ) as $module ) {
+				$modules[ $module['id'] ]                 ??= $module;
+				$modules[ $module['id'] ]['packageCodes'][] = (string) ( $package['code'] ?? '' );
+			}
+		}
+
+		$order = array_flip( array_column( $this->modules(), 'id' ) );
+
+		uksort( $modules, static fn( $a, $b ): int => $order[ $a ] <=> $order[ $b ] );
+
+		return array_values( $modules );
+	}
+
+	/**
 	 * A package, a module or a retainer by id.
 	 *
 	 * @param string $id Line id.
@@ -408,7 +449,7 @@ class Catalogue {
 	 * @param array<int, array<string, mixed>> $lines Packages and modules.
 	 * @return array{0: float|null, 1: string}
 	 */
-	private static function total( array $lines ): array {
+	public static function total( array $lines ): array {
 		$amount = 0.0;
 		$mode   = self::FIRM;
 
