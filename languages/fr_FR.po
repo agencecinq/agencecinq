@@ -1506,15 +1506,17 @@ msgstr "Ils partaient de la même situation que vous."
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php:93
 msgid ""
-"Three per row on desktop. None chosen: the three latest case studies, other "
-"than the current page. Only clients who gave their written consent. Each "
-"card shows the screenshot, the client, the situation and the summary of the "
-"case study."
+"Three per row on desktop. None chosen: on a case study, those in the same "
+"category, then under the same parent category, then the latest; elsewhere, "
+"the three latest case studies, other than the current page. Only clients who "
+"gave their written consent. Each card shows the screenshot, the client, the "
+"situation and the summary of the case study."
 msgstr ""
-"Trois par ligne sur ordinateur. Sans choix : les trois dernières "
-"réalisations, hors page en cours. Uniquement des clients qui ont donné leur "
-"accord écrit. Chaque carte montre la capture, le client, la situation et le "
-"résumé de la réalisation."
+"Trois par ligne sur ordinateur. Sans choix : sur une réalisation, celles de "
+"la même catégorie, puis de la même catégorie parente, puis les dernières ; "
+"ailleurs, les trois dernières réalisations, hors page en cours. Uniquement "
+"des clients qui ont donné leur accord écrit. Chaque carte montre la capture, "
+"le client, la situation et le résumé de la réalisation."
 
 #: views/blocks/image-cards.html.twig:71
 #, php-format

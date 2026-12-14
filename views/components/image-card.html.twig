@@ -4,6 +4,9 @@
  # An image at 16:10, a badge, title, text, then a Text button, the only link. The image carries
  # information: write its alternative.
  #
+ # With a link, the whole card clicks through: a pseudo-element stretches the Text button over the card, so it
+ # keeps one link, one tab stop and the button label as its accessible name.
+ #
  # @param mixed image Image from the media library.
  # @param string alt Alternative of the image.
  # @param string badge Optional.
@@ -17,7 +20,11 @@
 
 {%- set heading = heading | default( 'h3' ) -%}
 
-<div class="{{ html_classes( 'flex flex-col items-start gap-4', classes | join( ' ' ) ) }}">
+<div
+	class="{{
+		html_classes( 'flex flex-col items-start gap-4', link.url ? 'relative', classes | join( ' ' ) )
+	}}"
+>
 	<div class="bg-media aspect-16/10 w-full overflow-hidden rounded-md">
 		{%- if image -%}
 			{{-
@@ -50,6 +57,7 @@
 					url: link.url,
 					target: link.target,
 					variant: 'text',
+					classes: [ 'after:absolute after:inset-0' ],
 				},
 				with_context: false
 			)

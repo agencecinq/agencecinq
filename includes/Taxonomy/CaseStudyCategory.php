@@ -14,8 +14,9 @@ use AgenceCinq\Service;
 /**
  * CaseStudyCategory class
  *
- * Hierarchical taxonomy for the Case study post type (category-like), to sort them in the admin only:
- * it has no public pages.
+ * Hierarchical taxonomy for the Case study post type (category-like): the platform as parent, the situation the
+ * client started from as child. It sorts them in the admin and picks the related case studies of an Image cards
+ * block left empty. It has no public pages.
  */
 class CaseStudyCategory implements Service {
 

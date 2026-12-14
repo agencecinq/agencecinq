@@ -109,7 +109,7 @@ class ImageCards {
 					'post_type'         => array( 'case-study' ),
 					'filters'           => array( 'search' ),
 					'return_format'     => 'id',
-					'instructions'      => __( 'Three per row on desktop. None chosen: the three latest case studies, other than the current page. Only clients who gave their written consent. Each card shows the screenshot, the client, the situation and the summary of the case study.', 'agencecinq' ),
+					'instructions'      => __( 'Three per row on desktop. None chosen: on a case study, those in the same category, then under the same parent category, then the latest; elsewhere, the three latest case studies, other than the current page. Only clients who gave their written consent. Each card shows the screenshot, the client, the situation and the summary of the case study.', 'agencecinq' ),
 					'conditional_logic' => array(
 						array(
 							array(

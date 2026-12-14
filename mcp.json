@@ -56,7 +56,7 @@
 		},
 		"image_cards": {
 			"description": "Case study cards: screenshot, client, situation and summary, taken from the case studies themselves.",
-			"guidance": "Pick existing case studies, or leave the selection empty for the three latest. Do not create case studies from page copy."
+			"guidance": "Pick existing case studies, or leave the selection empty: on a case study, those in the same category, then under the same parent category, then the latest; elsewhere, the three latest. Do not create case studies from page copy."
 		},
 		"link_columns": {
 			"description": "The sitemap, built from the Sitemap Menu.",
