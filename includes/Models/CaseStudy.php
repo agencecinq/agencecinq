@@ -9,6 +9,7 @@
 
 namespace AgenceCinq\Models;
 
+use AgenceCinq\Taxonomy\CaseStudyCategory;
 use Timber\Post;
 
 /**
@@ -86,6 +87,66 @@ class CaseStudy extends Post {
 	 */
 	public function before(): int {
 		return (int) ( $this->hero()['before'] ?? 0 );
+	}
+
+	/**
+	 * Returns the case studies closest to this one, newest first in each step: those sharing one of its
+	 * categories, then those under the parents of these categories (the same platform), then the latest others
+	 * until the count is reached.
+	 *
+	 * @param int $count Number of case studies to return.
+	 * @return int[] Post IDs, this case study excluded.
+	 */
+	public function related( int $count = 3 ): array {
+		$categories = wp_get_post_terms( $this->ID, CaseStudyCategory::TAXONOMY, array( 'fields' => 'ids' ) );
+		$categories = is_wp_error( $categories ) ? array() : array_map( 'intval', $categories );
+		$ancestors  = array();
+
+		foreach ( $categories as $category ) {
+			$ancestors = array( ...$ancestors, ...get_ancestors( $category, CaseStudyCategory::TAXONOMY, 'taxonomy' ) );
+		}
+
+		$ancestors = array_values( array_diff( array_unique( $ancestors ), $categories ) );
+		$related   = array();
+
+		foreach ( array( $categories, $ancestors, null ) as $terms ) {
+			$related = array( ...$related, ...$this->query_related( $count - count( $related ), $related, $terms ) );
+		}
+
+		return $related;
+	}
+
+	/**
+	 * Returns the latest case studies other than this one and the excluded ones, in the given categories (their
+	 * children included) or in any.
+	 *
+	 * @param int        $count   Number of case studies to return.
+	 * @param int[]      $exclude Post IDs already picked.
+	 * @param int[]|null $terms   Category IDs, null for any category.
+	 * @return int[] Post IDs.
+	 */
+	private function query_related( int $count, array $exclude, ?array $terms ): array {
+		if ( $count < 1 || ( null !== $terms && ! count( $terms ) ) ) {
+			return array();
+		}
+
+		$args = array(
+			'post_type'      => 'case-study',
+			'posts_per_page' => $count,
+			'post__not_in'   => array( $this->ID, ...$exclude ),
+			'fields'         => 'ids',
+		);
+
+		if ( null !== $terms ) {
+			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Bounded query on a handful of case studies.
+				array(
+					'taxonomy' => CaseStudyCategory::TAXONOMY,
+					'terms'    => $terms,
+				),
+			);
+		}
+
+		return array_map( 'intval', get_posts( $args ) );
 	}
 
 	/**
