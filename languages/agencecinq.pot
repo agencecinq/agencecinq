@@ -1475,10 +1475,11 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ImageCards.php:93
 msgid ""
-"Three per row on desktop. None chosen: the three latest case studies, other "
-"than the current page. Only clients who gave their written consent. Each "
-"card shows the screenshot, the client, the situation and the summary of the "
-"case study."
+"Three per row on desktop. None chosen: on a case study, those in the same "
+"category, then under the same parent category, then the latest; elsewhere, "
+"the three latest case studies, other than the current page. Only clients who "
+"gave their written consent. Each card shows the screenshot, the client, the "
+"situation and the summary of the case study."
 msgstr ""
 
 #: views/blocks/image-cards.html.twig:71
