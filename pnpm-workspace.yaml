@@ -4,3 +4,5 @@ packages:
 allowBuilds:
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - '@agencecinq/disclosure-navigation@3.2.0'
