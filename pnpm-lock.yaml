@@ -15,8 +15,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
       '@agencecinq/disclosure-navigation':
-        specifier: ^3.1.5
-        version: 3.1.5
+        specifier: ^3.2.0
+        version: 3.2.0
       '@agencecinq/drawer':
         specifier: ^9.1.4
         version: 9.1.4
@@ -87,8 +87,8 @@ packages:
   '@agencecinq/disclosure-button@3.2.0':
     resolution: {integrity: sha512-IOUVVyM+xWAliuWUhP3F68uMqaGoulRj/LIv1PZ8ysUxwI6cG7E9NUKm5VJxfNOObI0D33WUrii1E1NRuiLHbA==}
 
-  '@agencecinq/disclosure-navigation@3.1.5':
-    resolution: {integrity: sha512-RUau2yabPEDy7gB7d/0edr+MDpOhZHXuO2MDU+zRWgzBtcuCleJGgLV26MV2f+H5GkM45swOejPyx+oaThZxKg==}
+  '@agencecinq/disclosure-navigation@3.2.0':
+    resolution: {integrity: sha512-tU0/rfiI2LHmEzIRX6H3WERDNOabF9gy8qaSNf+EGVj5N5Y95URznVLUgBWjNp9I3RX5m+8NaAN/6c81y8QL+Q==}
 
   '@agencecinq/drawer@9.1.4':
     resolution: {integrity: sha512-PihLglHGrVwXYEfSkPXMyx1tPWGUkVwMhGNHJHytL3MyP1Zd2eJD3zVs2PdxiSDs7gEVMk4lhhWhRM8wx1Eq5A==}
@@ -1196,7 +1196,7 @@ snapshots:
     dependencies:
       '@agencecinq/utils': 12.3.0
 
-  '@agencecinq/disclosure-navigation@3.1.5':
+  '@agencecinq/disclosure-navigation@3.2.0':
     dependencies:
       '@agencecinq/utils': 12.3.0
 

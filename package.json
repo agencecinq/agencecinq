@@ -34,7 +34,7 @@
 	"dependencies": {
 		"@agencecinq/accordion": "^4.3.1",
 		"@agencecinq/disclosure-button": "^3.2.0",
-		"@agencecinq/disclosure-navigation": "^3.1.5",
+		"@agencecinq/disclosure-navigation": "^3.2.0",
 		"@agencecinq/drawer": "^9.1.4",
 		"@agencecinq/modal": "^6.1.4",
 		"@agencecinq/snake": "^1.2.3",
