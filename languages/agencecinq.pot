@@ -1109,6 +1109,13 @@ msgstr ""
 msgid "Open the menu"
 msgstr ""
 
+#. translators: %s: menu item title, e.g. « Offres ».
+#: views/components/nav-link.html.twig:51
+#: views/components/drawer-link.html.twig:45
+#, php-format
+msgid "%s submenu"
+msgstr ""
+
 #: views/footer.html.twig:143
 msgid "Legal information"
 msgstr ""

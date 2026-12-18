@@ -1111,6 +1111,13 @@ msgstr "CINQ, accueil"
 msgid "Open the menu"
 msgstr "Ouvrir le menu"
 
+#. translators: %s: menu item title, e.g. « Offres ».
+#: views/components/nav-link.html.twig:51
+#: views/components/drawer-link.html.twig:45
+#, php-format
+msgid "%s submenu"
+msgstr "Sous-menu %s"
+
 #: views/footer.html.twig:143
 msgid "Legal information"
 msgstr "Informations légales"

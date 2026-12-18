@@ -2,8 +2,8 @@
  # Components: Mobile menu
  #
  # Figma Overlay/Drawer: a bar with the logo and « Close », which takes the focus on open, the Drawer links,
- # whose level 2 a <cinq-disclosure-button> unfolds, then the actions and the phone. When level 2 holds
- # groups, each one keeps its name above its links, as in the Submenu.
+ # whose level 2 the <cinq-disclosure-button> next to the link unfolds, then the actions and the phone.
+ # When level 2 holds groups, each one keeps its name above its links, as in the Submenu.
  #
  # @param array items Main menu items.
  # @param array secondary Optional. Secondary menu items.
@@ -58,8 +58,10 @@
 										'components/drawer-link.html.twig',
 										{
 											title: item.title,
+											url: item.url,
 											controls: 'drawer-sublinks-' ~ item.id,
-											current: item.current or item.current_item_ancestor,
+											current: item.current,
+											ancestor: item.current_item_ancestor,
 										},
 										with_context: false
 									)
