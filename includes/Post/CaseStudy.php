@@ -33,6 +33,7 @@ class CaseStudy implements Service {
 		add_action( 'admin_init', array( $this, 'register_page_setting' ) );
 		add_filter( 'display_post_states', array( $this, 'display_post_states' ), 10, 2 );
 		add_action( 'template_redirect', array( $this, 'redirect_page' ) );
+		add_action( 'pre_get_posts', array( $this, 'unpaginate_archive' ) );
 	}
 
 	/**
@@ -107,15 +108,33 @@ class CaseStudy implements Service {
 	}
 
 	/**
-	 * Redirects the case studies page to the archive, its only address.
+	 * Redirects the case studies page, and any page of the archive past the first, to the archive, its only address.
 	 *
 	 * @return void
 	 */
 	public function redirect_page(): void {
-		if ( self::page_id() && is_page( self::page_id() ) ) {
+		$is_page  = self::page_id() && is_page( self::page_id() );
+		$is_paged = is_post_type_archive( 'case-study' ) && is_paged();
+
+		if ( $is_page || $is_paged ) {
 			wp_safe_redirect( get_post_type_archive_link( 'case-study' ), 301 );
 			exit;
 		}
+	}
+
+	/**
+	 * Keeps the archive on a single page: it shows the blocks of the case studies page, not its main query,
+	 * so a paginated query would only announce pages that repeat the first.
+	 *
+	 * @param \WP_Query $query Query.
+	 * @return void
+	 */
+	public function unpaginate_archive( \WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'case-study' ) ) {
+			return;
+		}
+
+		$query->set( 'nopaging', true );
 	}
 
 	/**
