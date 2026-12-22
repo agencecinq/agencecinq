@@ -538,7 +538,7 @@ msgid "Add Line"
 msgstr ""
 
 #: includes/Post/CaseStudy.php:169
-#: includes/Template/Sitemap.php:33
+#: includes/Template/Sitemap.php:48
 msgid "Case studies"
 msgstr "Réalisations"
 
@@ -2218,7 +2218,7 @@ msgstr "Grille d’articles"
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PostGrid.php:34
 #: includes/Plugins/ACF/IncludeFields/Layouts/PostGrid.php:35
-#: includes/Template/Sitemap.php:37
+#: includes/Template/Sitemap.php:52
 msgid "Posts"
 msgstr "Articles"
 
@@ -2318,15 +2318,16 @@ msgstr "Plan du site"
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/LinkColumns.php:37
 msgid ""
-"Lists every published page, case study and post. To choose the links, assign "
-"a menu to the Sitemap Menu, in Appearance › Menus: its top-level items are "
-"the rubrics, their children the links. Recommended paddings: 56px top, 104px "
-"bottom."
+"Lists every published page, case study and post, except the styleguide and "
+"the noindex content. To choose the links, assign a menu to the Sitemap Menu, "
+"in Appearance › Menus: its top-level items are the rubrics, their children "
+"the links. Recommended paddings: 56px top, 104px bottom."
 msgstr ""
-"Liste toutes les pages, réalisations et articles publiés. Pour choisir les "
-"liens, assignez un menu à l’emplacement « Menu du plan du site », dans "
-"Apparence › Menus : ses éléments de premier niveau sont les rubriques, leurs "
-"enfants les liens. Marges recommandées : 56 px en haut, 104 px en bas."
+"Liste toutes les pages, réalisations et articles publiés, sauf le guide de "
+"style et les contenus en noindex. Pour choisir les liens, assignez un menu à "
+"l’emplacement « Menu du plan du site », dans Apparence › Menus : ses éléments "
+"de premier niveau sont les rubriques, leurs enfants les liens. Marges "
+"recommandées : 56 px en haut, 104 px en bas."
 
 #: includes/WPSettings.php:67
 msgid "Sitemap Menu"
@@ -3032,6 +3033,10 @@ msgstr "L’envoi n’a pas abouti. Vérifiez l’adresse, puis réessayez."
 msgid "Sending…"
 msgstr "Envoi en cours…"
 
-#: includes/Template/Sitemap.php:29
+#: includes/Template/Sitemap.php:44
 msgid "Pages"
 msgstr "Pages"
+
+#: includes/Template/Sitemap.php:35
+msgid "All case studies"
+msgstr "Toutes les réalisations"

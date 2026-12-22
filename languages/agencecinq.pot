@@ -536,7 +536,7 @@ msgid "Add Line"
 msgstr ""
 
 #: includes/Post/CaseStudy.php:169
-#: includes/Template/Sitemap.php:33
+#: includes/Template/Sitemap.php:48
 msgid "Case studies"
 msgstr ""
 
@@ -2121,7 +2121,7 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/PostGrid.php:34
 #: includes/Plugins/ACF/IncludeFields/Layouts/PostGrid.php:35
-#: includes/Template/Sitemap.php:37
+#: includes/Template/Sitemap.php:52
 msgid "Posts"
 msgstr ""
 
@@ -2210,10 +2210,10 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/LinkColumns.php:37
 msgid ""
-"Lists every published page, case study and post. To choose the links, assign "
-"a menu to the Sitemap Menu, in Appearance › Menus: its top-level items are "
-"the rubrics, their children the links. Recommended paddings: 56px top, 104px "
-"bottom."
+"Lists every published page, case study and post, except the styleguide and "
+"the noindex content. To choose the links, assign a menu to the Sitemap Menu, "
+"in Appearance › Menus: its top-level items are the rubrics, their children "
+"the links. Recommended paddings: 56px top, 104px bottom."
 msgstr ""
 
 #: includes/WPSettings.php:67
@@ -2871,6 +2871,10 @@ msgstr ""
 msgid "Sending…"
 msgstr ""
 
-#: includes/Template/Sitemap.php:29
+#: includes/Template/Sitemap.php:44
 msgid "Pages"
+msgstr ""
+
+#: includes/Template/Sitemap.php:35
+msgid "All case studies"
 msgstr ""
