@@ -5,7 +5,8 @@
  # columns each. Exactly four written cards sit in one row, on three columns each.
  #
  # Source « cases » (default): one card per case study chosen, the screenshot of its hero, the situation the
- # client started from, the client, the summary and its link. Without a choice, on a case study, those in the
+ # client started from, the client, the summary and its link. The screenshot only illustrates that text: its
+ # alternative is empty here (RGAA 1.2), and stays in the media library for the case study. Without a choice, on a case study, those in the
  # same category, then under the same parent category (the platform), then the latest; elsewhere, the three
  # latest case studies other than the current page.
  # Source « manual »: the cards written for the page, an image whose alternative comes from the media library,
@@ -37,6 +38,7 @@
 		posts | map(
 			study => {
 				image: study.screenshot,
+				alt: '',
 				badge: study.situation,
 				title: study.client,
 				text: study.summary,
@@ -93,6 +95,7 @@
 								'components/image-card.html.twig',
 								{
 									image: card.image,
+									alt: card.alt,
 									badge: card.badge,
 									title: card.title,
 									text: card.text,
