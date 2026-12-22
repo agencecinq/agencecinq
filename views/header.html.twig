@@ -20,7 +20,9 @@
 
 <header
 	role="banner"
-	class="{{ html_classes( 'border-default bg-default border-b', classes | join( ' ' ) ) }}"
+	class="{{
+		html_classes( 'border-default bg-default text-primary border-b', classes | join( ' ' ) )
+	}}"
 >
 	<div class="container flex items-center justify-between gap-6 py-3 xl:py-4">
 		<a
