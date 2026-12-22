@@ -7,7 +7,7 @@
 {% extends 'index.html.twig' %}
 
 {%- block content -%}
-	<main id="content" role="main">
+	<main id="content" role="main" class="bg-default text-primary">
 		{{- include( 'blocks/blocks.html.twig', { blocks: post.meta( 'blocks' ) } ) -}}
 	</main>
 {%- endblock -%}
