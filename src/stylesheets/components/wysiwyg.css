@@ -1,4 +1,10 @@
 @layer components {
+	/* A word longer than the line, a web address for instance, breaks instead of making the page scroll
+	   sideways at 320 px (RGAA 10.11) */
+	.wysiwyg {
+		@apply wrap-break-word;
+	}
+
 	/* Flow · Figma Section/Rich text: 24 px between the blocks of the text */
 	.wysiwyg > * + * {
 		@apply mt-6;
