@@ -34,7 +34,7 @@ class LinkColumns {
 					'label'      => __( 'Sitemap', 'agencecinq' ),
 					'aria-label' => __( 'Sitemap', 'agencecinq' ),
 					'type'       => 'message',
-					'message'    => __( 'Shows the Sitemap Menu, in Appearance › Menus: its top-level items are the rubrics, their children the links. Recommended paddings: 56px top, 104px bottom.', 'agencecinq' ),
+					'message'    => __( 'Lists every published page, case study and post. To choose the links, assign a menu to the Sitemap Menu, in Appearance › Menus: its top-level items are the rubrics, their children the links. Recommended paddings: 56px top, 104px bottom.', 'agencecinq' ),
 				),
 				...AcfFieldHelpers::settings( $key . '_link_columns' ),
 			),

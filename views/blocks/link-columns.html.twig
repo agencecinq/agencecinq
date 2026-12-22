@@ -1,13 +1,14 @@
 {#
  # Blocks: Link columns
  #
- # Figma Section/Link columns, the sitemap, a second way to navigate (RGAA 12.1): the Sitemap Menu, its
- # top-level items as rubrics in H2 and their children as underlined links, the rubrics side by side from lg.
+ # Figma Section/Link columns, the sitemap, a second way to navigate (RGAA 12.1): the rubrics in H2 and their
+ # links, side by side from lg. They come from the Sitemap Menu, its top-level items as rubrics; without a menu
+ # there, from every published page, case study and post, so the sitemap stays complete on its own.
  #}
 
 {%- set rubrics = nav_menus.sitemap
 	? nav_menus.sitemap.get_items() | filter( item => item.children | length )
-	: []
+	: sitemap()
 -%}
 
 {%- if rubrics | length -%}
@@ -30,27 +31,13 @@
 			{%- for rubric in rubrics -%}
 				<div class="flex flex-col gap-3">
 					<h2 class="text-title-md text-primary">{{- rubric.title -}}</h2>
-					<ul class="flex flex-col gap-3">
-						{%- for item in rubric.children -%}
-							<li>
-								<a
-									href="{{ item.url }}"
-									class="text-body focus-visible:outline-focus-ring text-base underline focus-visible:outline-2 focus-visible:outline-offset-2"
-									{{
-										html_attr(
-											item.is_target_blank
-												? {
-													target: '_blank',
-													rel: 'noopener noreferrer',
-												}
-										)
-									}}
-								>
-									{{- item.title -}}
-								</a>
-							</li>
-						{%- endfor -%}
-					</ul>
+					{{-
+						include(
+							'components/link-tree.html.twig',
+							{ items: rubric.children },
+							with_context: false
+						)
+					-}}
 				</div>
 			{%- endfor -%}
 		</div>

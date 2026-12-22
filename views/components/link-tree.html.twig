@@ -1,0 +1,42 @@
+{#
+ # Components: Link tree
+ #
+ # A list of underlined links, each followed by the list of its children, one level further in.
+ #
+ # @param array items Items { title, url, is_target_blank, children }.
+ # @param array classes Optional extra classes.
+ #}
+
+{%- if items | length -%}
+	<ul class="{{ html_classes( 'flex flex-col gap-3', classes | join( ' ' ) ) }}">
+		{%- for item in items -%}
+			<li class="{{ html_classes( item.children | length ? 'flex flex-col gap-3' ) }}">
+				<a
+					href="{{ item.url }}"
+					class="text-body focus-visible:outline-focus-ring self-start text-base underline focus-visible:outline-2 focus-visible:outline-offset-2"
+					{{
+						html_attr(
+							item.is_target_blank
+								? {
+									target: '_blank',
+									rel: 'noopener noreferrer',
+								}
+						)
+					}}
+				>
+					{{- item.title -}}
+				</a>
+				{{-
+					include(
+						'components/link-tree.html.twig',
+						{
+							items: item.children,
+							classes: [ 'ps-5' ],
+						},
+						with_context: false
+					)
+				-}}
+			</li>
+		{%- endfor -%}
+	</ul>
+{%- endif -%}

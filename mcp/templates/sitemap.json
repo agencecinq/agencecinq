@@ -1,7 +1,7 @@
 {
 	"$schema": "https://raw.githubusercontent.com/agencecinq/cinq-wp-mcp/main/schemas/mcp.schema.json#/definitions/template",
 	"title": "T19 · Sitemap",
-	"description": "The sitemap, built from the Sitemap Menu. Example: /plan-du-site/.",
+	"description": "The sitemap, built from the Sitemap Menu or, without one, from the published content. Example: /plan-du-site/.",
 	"source": "https://www.figma.com/design/sPavzSjbYYNaw7ev0hdqLK?node-id=53-8403",
 	"sections": [
 		{
