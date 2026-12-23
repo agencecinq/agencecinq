@@ -95,20 +95,21 @@
 
 		<div class="flex items-center gap-3">
 			{%- for item in secondary -%}
-				{{-
-					include(
-						'components/button.html.twig',
-						{
-							title: item.title,
-							url: item.url,
-							target: item.is_target_blank ? '_blank',
-							variant: 'secondary',
-							arrow: false,
-							classes: [ 'max-xl:hidden' ],
-						},
-						with_context: false
-					)
-				-}}
+				<div class="hidden xl:flex">
+					{{-
+						include(
+							'components/button.html.twig',
+							{
+								title: item.title,
+								url: item.url,
+								target: item.is_target_blank ? '_blank',
+								variant: 'secondary',
+								arrow: false,
+							},
+							with_context: false
+						)
+					-}}
+				</div>
 			{%- endfor -%}
 			{%- if theme.contact.link -%}
 				<div class="{{ navigation ? 'xs:flex hidden' : 'flex' }}">
