@@ -5,7 +5,7 @@
  # children stays a link, followed by a button that opens its Submenu: <cinq-disclosure-navigation> keeps
  # one open at a time, opens it on hover of the entry too, link included, closes it a moment after the
  # mouse leaves, and at once with Escape or when the focus leaves it. Below xl, where the whole navigation
- # does not fit, the menu button opens the drawer. Below 360 px, a page zoomed to 400 % (RGAA 10.11), the
+ # does not fit, the menu button opens the drawer. Below xs, a page zoomed to 400 % (RGAA 10.11), the
  # primary action only shows in the drawer, so the menu button stays on screen. Without navigation, as on the
  # maintenance page, only the logo and the primary action stay.
  #
@@ -95,32 +95,32 @@
 
 		<div class="flex items-center gap-3">
 			{%- for item in secondary -%}
-				{{-
-					include(
-						'components/button.html.twig',
-						{
-							title: item.title,
-							url: item.url,
-							target: item.is_target_blank ? '_blank',
-							variant: 'secondary',
-							arrow: false,
-							classes: [ 'max-xl:hidden' ],
-						},
-						with_context: false
-					)
-				-}}
+				<div class="hidden xl:flex">
+					{{-
+						include(
+							'components/button.html.twig',
+							{
+								title: item.title,
+								url: item.url,
+								target: item.is_target_blank ? '_blank',
+								variant: 'secondary',
+								arrow: false,
+							},
+							with_context: false
+						)
+					-}}
+				</div>
 			{%- endfor -%}
 			{%- if theme.contact.link -%}
-				{{-
-					include(
-						'components/button.html.twig',
-						theme.contact.link | merge( {
-							arrow: false,
-							classes: navigation ? [ 'max-[22.5rem]:hidden' ] : [],
-						} ),
-						with_context: false
-					)
-				-}}
+				<div class="{{ navigation ? 'xs:flex hidden' : 'flex' }}">
+					{{-
+						include(
+							'components/button.html.twig',
+							theme.contact.link | merge( { arrow: false } ),
+							with_context: false
+						)
+					-}}
+				</div>
 			{%- endif -%}
 
 			{%- if navigation -%}
