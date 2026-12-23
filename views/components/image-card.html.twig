@@ -1,14 +1,15 @@
 {#
  # Components: Image card
  #
- # An image at 16:10, a badge, title, text, then a Text button, the only link. The image carries
- # information: write its alternative.
+ # An image at 16:10, a badge, title, text, then a Text button, the only link. An image that
+ # carries information keeps the alternative of the media library; pass an empty one when it only illustrates
+ # the text.
  #
  # With a link, the whole card clicks through: a pseudo-element stretches the Text button over the card, so it
  # keeps one link, one tab stop and the button label as its accessible name.
  #
  # @param mixed image Image from the media library.
- # @param string alt Alternative of the image.
+ # @param string alt Optional. Alternative of the image, the one of the media library by default.
  # @param string badge Optional.
  # @param string title
  # @param string text

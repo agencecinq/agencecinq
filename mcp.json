@@ -59,8 +59,8 @@
 			"guidance": "Pick existing case studies, or leave the selection empty: on a case study, those in the same category, then under the same parent category, then the latest; elsewhere, the three latest. Do not create case studies from page copy."
 		},
 		"link_columns": {
-			"description": "The sitemap, built from the Sitemap Menu.",
-			"guidance": "Only on the sitemap page. Edit the Sitemap Menu, not the block, to change its links."
+			"description": "The sitemap: the Sitemap Menu or, without one, every published page, case study and post, except the styleguide and the noindex content.",
+			"guidance": "Only on the sitemap page. It keeps itself up to date; assign a Sitemap Menu only to choose its links."
 		},
 		"link_grid": {
 			"description": "Hub of a silo: one card per child page.",

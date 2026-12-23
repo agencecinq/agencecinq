@@ -4,7 +4,7 @@
  # Figma Section/Page header, the top of a situation, an offer or a case study: the eyebrow, the title, the
  # text, a meta line and two buttons on seven columns, then an optional before and after, the site before
  # in greys above the site after, on the last five. With one image only, it shows alone in 4:3, without badge
- # or greys.
+ # or greys. Each captioned figure takes its caption as its name (RGAA 1.9).
  #
  # @param string title
  # @param string id Optional. Id of the section, the title taking id ~ '-title'.
@@ -91,6 +91,15 @@
 								single ? 'bg-elevated aspect-4/3' : 'aspect-30/11 ' ~ capture.classes
 							)
 						}}"
+						{{
+							html_attr(
+								not single
+									? {
+										role: 'figure',
+										'aria-label': capture.label,
+									}
+							)
+						}}
 					>
 						{{-
 							include(

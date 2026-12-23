@@ -15,6 +15,7 @@ use Twig\{ TwigFilter, TwigFunction };
 use AgenceCinq\Service;
 use AgenceCinq\Catalogue\{ Catalogue };
 use AgenceCinq\GitHub\{ Activity };
+use AgenceCinq\Template\{ Sitemap };
 
 /**
  * Twig
@@ -122,6 +123,9 @@ class Twig implements Service {
 
 		// Repositories of the organization, last pushed first, and the weeks of commits of their default branch.
 		$twig->addFunction( new TwigFunction( 'github_activity', array( Activity::class, 'get' ) ) );
+
+		// Published pages, case studies and posts, for the sitemap without a menu.
+		$twig->addFunction( new TwigFunction( 'sitemap', array( Sitemap::class, 'get' ) ) );
 
 		// Breadcrumb levels ({ url, text }) of the current page, from Yoast SEO.
 		$twig->addFunction(

@@ -3,6 +3,7 @@
  #
  # Link or button in Label/button. Primary: main action, one per section. Secondary: text/subtle outline.
  # Text: underlined link. Primary and Secondary are not underlined: their shape identifies them.
+ # Below 360 px, a page zoomed to 400 % (RGAA 10.11), a label too long for the screen wraps.
  #
  # @param string title The button text.
  # @param string url Optional. Renders an <a> when set, a <button> otherwise.
@@ -22,7 +23,7 @@
 	<{{ url ? 'a' : 'button' }}
 		class="{{
 			html_classes(
-				'text-button inline-flex items-center gap-2 whitespace-nowrap transition-colors duration-300 ease-out',
+				'text-button inline-flex items-center gap-2 whitespace-nowrap transition-colors duration-300 ease-out max-[22.5rem]:whitespace-normal',
 				'focus-visible:outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2',
 				variant == 'primary'
 					? 'bg-accent-default text-on-accent hover:bg-accent-hover rounded-full px-6 py-3.5',

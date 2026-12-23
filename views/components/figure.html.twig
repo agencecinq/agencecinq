@@ -1,7 +1,8 @@
 {#
  # Components: Figure
  #
- # Figma Figure: an image in 16:10 on bg-media, its alternative from the media library, then its caption.
+ # Figma Figure: an image in 16:10 on bg-media, its alternative from the media library, then its caption,
+ # which also names the figure (RGAA 1.9).
  #
  # @param int image Attachment ID.
  # @param string caption Optional.
@@ -10,7 +11,18 @@
  #}
 
 {%- if image -%}
-	<figure class="{{ html_classes( 'flex flex-col gap-3', classes | join( ' ' ) ) }}">
+	<figure
+		class="{{ html_classes( 'flex flex-col gap-3', classes | join( ' ' ) ) }}"
+		{{
+			html_attr(
+				caption
+					? {
+						role: 'figure',
+						'aria-label': caption | striptags,
+					}
+			)
+		}}
+	>
 		<div class="border-default bg-media aspect-16/10 overflow-hidden rounded-md border">
 			{{-
 				include(

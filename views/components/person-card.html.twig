@@ -3,7 +3,7 @@
  #
  # A black and white portrait, then the first name and the role. The name follows the portrait, so its
  # alternative is empty. The slot only fills without a portrait: a cut-out one lets the section show
- # through.
+ # through. The figure takes its caption as its name (RGAA 1.9).
  #
  # @param mixed image Portrait from the media library.
  # @param string name First name.
@@ -12,7 +12,15 @@
  # @param array classes Optional extra classes.
  #}
 
-<figure class="{{ html_classes( 'flex flex-col gap-2', classes | join( ' ' ) ) }}">
+<figure
+	class="{{ html_classes( 'flex flex-col gap-2', classes | join( ' ' ) ) }}"
+	{{
+		html_attr( {
+			role: 'figure',
+			'aria-label': [ name, role ] | filter( part => part ) | join( ', ' ) | striptags,
+		} )
+	}}
+>
 	<div
 		class="{{ html_classes( 'aspect-square overflow-hidden rounded-md', not image ? 'bg-media' ) }}"
 	>

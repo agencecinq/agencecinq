@@ -5,8 +5,9 @@
  # children stays a link, followed by a button that opens its Submenu: <cinq-disclosure-navigation> keeps
  # one open at a time, opens it on hover of the entry too, link included, closes it a moment after the
  # mouse leaves, and at once with Escape or when the focus leaves it. Below xl, where the whole navigation
- # does not fit, the menu button opens the drawer. Without navigation, as on the maintenance page, only the
- # logo and the primary action stay.
+ # does not fit, the menu button opens the drawer. Below 360 px, a page zoomed to 400 % (RGAA 10.11), the
+ # primary action only shows in the drawer, so the menu button stays on screen. Without navigation, as on the
+ # maintenance page, only the logo and the primary action stay.
  #
  # @param bool navigation Optional. True by default.
  #
@@ -19,7 +20,9 @@
 
 <header
 	role="banner"
-	class="{{ html_classes( 'border-default bg-default border-b', classes | join( ' ' ) ) }}"
+	class="{{
+		html_classes( 'border-default bg-default text-primary border-b', classes | join( ' ' ) )
+	}}"
 >
 	<div class="container flex items-center justify-between gap-6 py-3 xl:py-4">
 		<a
@@ -111,7 +114,10 @@
 				{{-
 					include(
 						'components/button.html.twig',
-						theme.contact.link | merge( { arrow: false } ),
+						theme.contact.link | merge( {
+							arrow: false,
+							classes: navigation ? [ 'max-[22.5rem]:hidden' ] : [],
+						} ),
 						with_context: false
 					)
 				-}}

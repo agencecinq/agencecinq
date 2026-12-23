@@ -20,7 +20,7 @@
 	-%}
 	{%- set added = diff.added | default( [] ) | map( line => line.text ) | filter( text => text ) -%}
 
-	<main id="content" role="main">
+	<main id="content" role="main" class="bg-default text-primary">
 		<section
 			class="pt-20 pb-14 lg:pt-34 lg:pb-26"
 			aria-labelledby="hero-home-title"
