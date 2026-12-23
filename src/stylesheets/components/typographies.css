@@ -1,15 +1,15 @@
-/* Below 360 px, a page zoomed to 400 % (RGAA 10.11), a word longer than the screen is hyphenated in the large
+/* Below xs, a page zoomed to 400 % (RGAA 10.11), a word longer than the screen is hyphenated in the large
    titles instead of making the page scroll sideways. */
 @utility text-title-3xl {
-	@apply text-title-3xl-mobile lg:text-title-3xl-desktop max-[22.5rem]:wrap-anywhere max-[22.5rem]:hyphens-auto;
+	@apply text-title-3xl-mobile lg:text-title-3xl-desktop xs:wrap-normal xs:hyphens-manual wrap-anywhere hyphens-auto;
 }
 
 @utility text-title-xxl {
-	@apply text-title-xxl-mobile lg:text-title-xxl-desktop max-[22.5rem]:wrap-anywhere max-[22.5rem]:hyphens-auto;
+	@apply text-title-xxl-mobile lg:text-title-xxl-desktop xs:wrap-normal xs:hyphens-manual wrap-anywhere hyphens-auto;
 }
 
 @utility text-title-xl {
-	@apply text-title-xl-mobile lg:text-title-xl-desktop max-[22.5rem]:wrap-anywhere max-[22.5rem]:hyphens-auto;
+	@apply text-title-xl-mobile lg:text-title-xl-desktop xs:wrap-normal xs:hyphens-manual wrap-anywhere hyphens-auto;
 }
 
 @utility text-title-lg {

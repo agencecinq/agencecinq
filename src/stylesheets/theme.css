@@ -2,6 +2,10 @@
 	--font-sans: "Inter", sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+	/* Breakpoints · xs: the logo, the primary action and the menu button fit side by side in the header (376 px),
+	   with a margin. A 1280 px screen zoomed to 400 % (RGAA 10.11) is 320 px wide, below it. */
+	--breakpoint-xs: 24rem;
+
 	/* Colors · roles from includes/schemes.php, below in @theme reference */
 	--color-*: initial;
 
